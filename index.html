@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Unbounded:wght@500;700;900&family=Noto+Sans+KR:wght@500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/reset.css?v=20261202c">
-<link rel="stylesheet" href="css/style.css?v=20261202c">
+<link rel="stylesheet" href="css/reset.css?v=20261202d">
+<link rel="stylesheet" href="css/style.css?v=20261202d">
 </head>
 <body>
 
@@ -53,7 +53,6 @@
     <!-- 3D 원근 바닥 (rotateX 로 눕힌 격자가 앞으로 흘러옴) -->
     <div class="floor"><i></i></div>
     <div class="cloud cl-1"><svg viewBox="0 0 300 140" aria-hidden="true"><g fill="#e4dcff"><circle cx="70" cy="92" r="42"/><circle cx="130" cy="70" r="56"/><circle cx="196" cy="84" r="46"/><circle cx="246" cy="104" r="32"/><rect x="40" y="96" width="232" height="40" rx="20"/></g><g fill="#fff"><circle cx="66" cy="84" r="40"/><circle cx="128" cy="60" r="54"/><circle cx="192" cy="74" r="44"/><circle cx="242" cy="96" r="30"/><rect x="34" y="86" width="234" height="38" rx="19"/></g><g fill="#fff" opacity=".9"><circle cx="112" cy="40" r="10"/><circle cx="178" cy="58" r="6"/></g><path d="M40 118 Q150 132 266 114" stroke="#d3c6ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg></div>
-    <div class="cloud cl-2"><svg viewBox="0 0 300 140" aria-hidden="true"><g fill="#e4dcff"><circle cx="70" cy="92" r="42"/><circle cx="130" cy="70" r="56"/><circle cx="196" cy="84" r="46"/><circle cx="246" cy="104" r="32"/><rect x="40" y="96" width="232" height="40" rx="20"/></g><g fill="#fff"><circle cx="66" cy="84" r="40"/><circle cx="128" cy="60" r="54"/><circle cx="192" cy="74" r="44"/><circle cx="242" cy="96" r="30"/><rect x="34" y="86" width="234" height="38" rx="19"/></g><g fill="#fff" opacity=".9"><circle cx="112" cy="40" r="10"/><circle cx="178" cy="58" r="6"/></g><path d="M40 118 Q150 132 266 114" stroke="#d3c6ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg></div>
     <div class="cloud cl-3"><svg viewBox="0 0 300 140" aria-hidden="true"><g fill="#e4dcff"><circle cx="70" cy="92" r="42"/><circle cx="130" cy="70" r="56"/><circle cx="196" cy="84" r="46"/><circle cx="246" cy="104" r="32"/><rect x="40" y="96" width="232" height="40" rx="20"/></g><g fill="#fff"><circle cx="66" cy="84" r="40"/><circle cx="128" cy="60" r="54"/><circle cx="192" cy="74" r="44"/><circle cx="242" cy="96" r="30"/><rect x="34" y="86" width="234" height="38" rx="19"/></g><g fill="#fff" opacity=".9"><circle cx="112" cy="40" r="10"/><circle cx="178" cy="58" r="6"/></g><path d="M40 118 Q150 132 266 114" stroke="#d3c6ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg></div>
     <div id="petals"></div>
     <!-- 소환 마법진 : 캐릭터 뒤에서 천천히 회전, 호버/룰렛 때 빛나며 빨라짐 -->
@@ -82,6 +81,9 @@
     <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
     <!-- 왼쪽 세로 문구 -->
     <div class="side-text">SUBCULTURE GAME CONVENTION ── VOL.01 ── 2027.06.07 DAEGU</div>
+    <div class="side-text side-r">POSTER N°01 ── SGC 2027 EDITION ── DAEGU EXCO</div>
+    <!-- 인쇄 포스터 같은 질감 : 아주 옅은 종이 입자 + 가장자리 그늘 -->
+    <i class="grain"></i><i class="vignette"></i>
     <div id="stars"></div>
   </div>
 
@@ -91,6 +93,9 @@
   <div class="mascot" id="m3"><img src="img/mascot_pixel.png" alt="마스코트"></div>
 
   <!-- 포스터 본문 (노트북 기준 90rem x 56.25rem 안에서 배치) -->
+  <!-- 클릭할 때 생기는 반짝이 (main.js 가 여기에 만들어 넣음) -->
+  <div class="fx" id="fx"></div>
+
   <div class="frame">
 
     <!-- 행사 로고 : 원본 픽셀 로고를 글자별 SVG 로 다시 그림 (클릭하면 글자가 통통 튐) -->
@@ -203,7 +208,7 @@
 
     <!-- 스폰서 -->
     <footer class="sponsors pop" data-d="8">
-      <span class="sp-label">공식 스폰서</span>
+      <span class="sp-label"><small>OFFICIAL</small>SPONSORS</span>
       <!-- data-logo 경로에 로고 파일을 넣으면 글자 대신 이미지가 자동으로 표시됩니다 -->
       <span class="sp-logo" tabindex="0" data-key="hoyoverse" data-art="img/game_hoyoverse.jpg"><img src="img/sponsor_hoyoverse.png" alt="HoYoverse"></span>
       <span class="sp-logo" tabindex="0" data-key="kurogames" data-art="img/game_kurogames.jpg" data-logo="img/sponsor_kurogames.png">KURO GAMES</span>
@@ -310,6 +315,6 @@
 </main>
 
 <script src="js/jquery-3.7.1.min.js"></script>
-<script src="js/main.js?v=20261202c"></script>
+<script src="js/main.js?v=20261202d"></script>
 </body>
 </html>

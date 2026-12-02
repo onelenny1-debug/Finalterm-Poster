@@ -912,4 +912,66 @@ $(function () {
   });
   $(document).on('mouseleave', function () { $('.frame').css('transform', 'rotateX(0deg) rotateY(0deg)'); });
 
+  /* =====================================================
+     8) 클릭 효과 + 효과음
+        - 포스터 어디든 누르면 그 자리에서 링이 퍼지고 별 조각이 튀며 "띠링" 소리
+        - 스폰서 로고에 올리면 "톡", 입장권이 뒤집힐 때 "휙"
+     ===================================================== */
+  var FX_BITS = ['✦', '★', '♥', '✧', '◆'], FX_COL = ['#ff4f9a', '#7a5cff', '#ff8cc0', '#9db8ff', '#ffc928'];
+  var NOTES = [1046.5, 1174.7, 1318.5, 1568, 1760];                      // 도 레 미 솔 라 (높은 음)
+  function sparkleSound() {
+    if (muted) return;
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      var t = AC.currentTime, f = NOTES[Math.floor(Math.random() * NOTES.length)];
+      $.each([f, f * 1.5], function (i, fr) {
+        var o = AC.createOscillator(), g = AC.createGain(), s0 = t + i * 0.05;
+        o.type = 'sine'; o.frequency.setValueAtTime(fr, s0);
+        g.gain.setValueAtTime(0.0001, s0); g.gain.exponentialRampToValueAtTime(0.06, s0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, s0 + 0.35);
+        o.connect(g); g.connect(AC.destination); o.start(s0); o.stop(s0 + 0.4);
+      });
+    } catch (e) {}
+  }
+  function softTick() {
+    if (muted) return;
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      var t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+      o.type = 'triangle'; o.frequency.value = 2200;
+      g.gain.setValueAtTime(0.03, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.06);
+    } catch (e) {}
+  }
+  function whoosh() {
+    if (muted) return;
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      var t = AC.currentTime, n = Math.floor(AC.sampleRate * 0.4), buf = AC.createBuffer(1, n, AC.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      var src = AC.createBufferSource(), bp = AC.createBiquadFilter(), g = AC.createGain();
+      src.buffer = buf; bp.type = 'bandpass'; bp.Q.value = 1.4;
+      bp.frequency.setValueAtTime(500, t); bp.frequency.exponentialRampToValueAtTime(3200, t + 0.3);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
+      src.connect(bp); bp.connect(g); g.connect(AC.destination); src.start(t); src.stop(t + 0.4);
+    } catch (e) {}
+  }
+  function burst(x, y) {
+    var $fx = $('#fx'), html = '<i class="fx-ring" style="left:' + x + 'px;top:' + y + 'px"></i><i class="fx-ring r2" style="left:' + x + 'px;top:' + y + 'px"></i>';
+    for (var i = 0; i < 9; i++) {
+      var ang = (i / 9) * Math.PI * 2 + Math.random() * 0.5, dist = 40 + Math.random() * 50;
+      html += '<i class="fx-bit" style="left:' + x + 'px;top:' + y + 'px;color:' + FX_COL[i % FX_COL.length] +
+              ';--x:' + (Math.cos(ang) * dist).toFixed(0) + 'px;--y:' + (Math.sin(ang) * dist).toFixed(0) + 'px;--r:' + (Math.random() * 240 - 120).toFixed(0) + 'deg">' +
+              FX_BITS[Math.floor(Math.random() * FX_BITS.length)] + '</i>';
+    }
+    var $b = $(html).appendTo($fx);
+    setTimeout(function () { $b.remove(); }, 900);
+  }
+  $('#poster').on('pointerdown', function (e) {
+    if ($(e.target).closest('.guide').length) return;   // 안내 팝업 안에서는 효과 없음
+    burst(e.clientX, e.clientY);
+    sparkleSound();
+  });
+  $('.sp-logo').on('mouseenter', softTick);
+  $('.ticket-wrap').on('mouseenter mouseleave', whoosh);
+
 });
