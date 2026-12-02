@@ -4,12 +4,16 @@
    - 화면 크기가 바뀌면 rem 이 같이 변해서 전체가 비율 그대로 늘고 줄어듭니다.
    ===================================================== */
 :root {
+  /* 색 : 캐릭터(분홍·보라)에 맞춘 3색 — 남색(글자) · 핑크(강조) · 보라(보조) */
   --navy: #2b2250;
   --pink: #ff4f9a;
-  --sky: #27b5f0;
-  --sun: #ffc928;
+  --violet: #7a5cff;
+  --lilac: #e9e1ff;
+  --sky: #8fb4ff;
+  --sun: #ffc928;      /* SSR 금색에만 사용 */
+  /* 글꼴 : 제목 = Bagel Fat One (한글·숫자 모두) / 본문 = Pretendard / 게임 라벨 = Press Start 2P */
   --f-title: 'Bagel Fat One', 'Black Han Sans', 'Noto Sans KR', sans-serif;
-  --f-body: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --f-body: 'Pretendard Variable', Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif;
   --f-pixel: 'Press Start 2P', 'Courier New', monospace;
 }
 html { font-size: min(1vw, 1.7778vh); }   /* 무대(100rem × 56.25rem, 16:9)가 화면에 딱 맞게 들어가는 크기 */
@@ -21,52 +25,67 @@ img { user-select: none; -webkit-user-drag: none; }
    reset.css 의 img{max-width:100%}, body{line-height:1}, p{line-height:1.7em} 이
    포스터 배치를 바꾸지 않도록 필요한 곳만 다시 지정합니다. */
 .logo img, .mascot img, .qr .ear, .qr .paw, .hub img { max-width: none; }
-.i-q, .i-coin, .i-hint, .r-hint { line-height: 1; }
+.r-hint, .dial-d, .di-keys { line-height: 1; }
 .copy p { line-height: 1.35; }
 .logo-sub { line-height: 1.45; }
-.opt { line-height: 1; display: inline-flex; align-items: center; }
 .venue span, .sponsors, .qr-label, .chars-tip, .result small { line-height: 1.45; }
 
 /* =====================================================
-   1. 인트로
+   1. 인트로 : D-DAY 다이얼
    ===================================================== */
 #intro {
-  position: fixed; inset: 0; z-index: 100; background: #000;
-  display: flex; align-items: center; justify-content: center; text-align: center;
-  font-family: var(--f-pixel); color: #ffd23a;
-  text-shadow: 0 0 .6rem rgba(255, 190, 0, .85), 0 0 1.8rem rgba(255, 140, 0, .45);
+  position: fixed; inset: 0; z-index: 100; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  background: radial-gradient(ellipse at 50% 45%, #2a1f55 0%, #140f2c 55%, #08061a 100%); color: #fff;
 }
-#intro.off { animation: crtOff .7s cubic-bezier(.7, 0, .3, 1) forwards; pointer-events: none; }
-@keyframes crtOff {
-  0%   { transform: scale(1, 1); filter: brightness(1); opacity: 1; }
-  55%  { transform: scale(1, .01); filter: brightness(3); opacity: 1; }
-  100% { transform: scale(0, .01); filter: brightness(3); opacity: 0; }
-}
-.scan { position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 .15rem, transparent .15rem .3rem);
-  box-shadow: inset 0 0 12rem rgba(0,0,0,.9); z-index: 3; }
-.intro-inner { position: relative; z-index: 2; }
-.i-q { font-size: 3.4rem; letter-spacing: .15rem; animation: flick 3s infinite; }
-.i-count { font-size: 14rem; line-height: 1.15; margin: 1.2rem 0 1.4rem; color: #fff; text-shadow: 0 0 1rem #ffd23a, 0 0 3rem #ff9b00; }
-.i-count.tick { animation: tick .35s ease-out; }
-@keyframes tick { 0% { transform: scale(1.25); } 100% { transform: scale(1); } }
-.i-coin { font-size: 3.6rem; letter-spacing: .1rem; animation: blink 1s steps(2, jump-none) infinite; }
-.i-choice { display: flex; justify-content: center; gap: 12rem; margin-top: 3.6rem; }
-.opt { font-family: var(--f-pixel); font-size: 3rem; color: #ffd23a; text-shadow: inherit; padding: .6rem 1rem; position: relative; }
-.opt .cur { visibility: hidden; margin-right: 1.2rem; font-size: 2.2rem; }
-.opt.sel .cur { visibility: visible; animation: nudge .6s steps(2, jump-none) infinite; }
-.opt:not(.sel) { color: #ffb02e; opacity: .8; }
-@keyframes nudge { 50% { transform: translateX(.6rem); } }
-@keyframes blink { 50% { opacity: .15; } }
-@keyframes flick { 0%, 92%, 100% { opacity: 1; } 95% { opacity: .55; } }
-.i-hint { margin-top: 3.4rem; font-size: 1.1rem; color: #b98a1a; text-shadow: none; letter-spacing: .1rem; }
-.i-credit { position: absolute; bottom: 2.4rem; right: 3rem; font-size: 1.4rem; z-index: 4; opacity: 0; }
-.i-credit.show { opacity: 1; animation: blink .5s steps(2, jump-none) 4; }
-.i-flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 5; pointer-events: none; }
-.i-flash.go { animation: flash .5s ease-out; }
-@keyframes flash { 0% { opacity: .95; } 100% { opacity: 0; } }
-#intro.over .i-count, #intro.over .i-coin, #intro.over .i-choice { opacity: .25; }
-#intro.over .i-q { color: #ff4b4b; text-shadow: 0 0 1rem #f00; }
+.di-glow { position: absolute; left: 50%; top: 46%; width: 60rem; height: 60rem; margin: -30rem 0 0 -30rem; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 79, 154, .22), rgba(122, 92, 255, .14) 55%, transparent); transition: opacity .6s; }
+.di-top { font-family: var(--f-pixel); font-size: .8rem; letter-spacing: .35rem; color: rgba(255, 255, 255, .55); margin-bottom: 2.4rem; }
+/* 다이얼 전체 (돌지 않는 틀) */
+.dial { position: relative; width: 30rem; height: 30rem; border-radius: 50%; cursor: grab; touch-action: none; outline: none; user-select: none; }
+.dial:active { cursor: grabbing; }
+.dial:focus-visible { box-shadow: 0 0 0 .2rem rgba(255, 255, 255, .4); }
+/* 바깥 눈금 (main.js 가 SVG 선을 그림) */
+.dial-ticks { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dial-ticks line { stroke: rgba(255, 255, 255, .28); stroke-width: .8; stroke-linecap: round; }
+.dial-ticks line.major { stroke: rgba(255, 255, 255, .75); stroke-width: 1.4; }
+.dial-ticks line.passed { stroke: var(--pink); }
+/* 진행 링 : 오늘 → D-DAY 까지 돌린 만큼 핑크·보라로 채워짐 (--p : 0 ~ 1) */
+.dial-ring { position: absolute; inset: 2.6rem; border-radius: 50%; --p: 0;
+  background: conic-gradient(var(--pink) 0turn, var(--violet) calc(var(--p) * 1turn), rgba(255, 255, 255, .1) calc(var(--p) * 1turn));
+  -webkit-mask-image: radial-gradient(closest-side, transparent 90%, #000 91%); mask-image: radial-gradient(closest-side, transparent 90%, #000 91%); }
+/* 손잡이 (마우스로 돌리는 부분) */
+.dial-knob { position: absolute; inset: 4rem; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .07) 0 2deg, transparent 2deg 6deg), radial-gradient(circle at 35% 30%, #4a3c86, #241b4b 60%, #160f33);
+  box-shadow: 0 1.6rem 3rem rgba(0, 0, 0, .55), inset 0 .2rem .4rem rgba(255, 255, 255, .18), inset 0 -.4rem 1rem rgba(0, 0, 0, .5); }
+.dial-notch { position: absolute; left: 50%; top: 1rem; width: .9rem; height: 2.6rem; margin-left: -.45rem; border-radius: .45rem;
+  background: var(--pink); box-shadow: 0 0 1rem var(--pink), 0 0 2rem rgba(255, 79, 154, .6); }
+/* 처음엔 살짝 흔들려서 "돌리는 물건"이라는 걸 알려줌 */
+.dial.idle .dial-knob { animation: knobHint 2.4s ease-in-out infinite; }
+@keyframes knobHint { 0%, 60%, 100% { rotate: 0deg; } 70% { rotate: 14deg; } 82% { rotate: -4deg; } 90% { rotate: 6deg; } }
+/* 가운데 숫자 (돌지 않음) */
+.dial-cap { position: absolute; inset: 8.6rem; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none;
+  background: radial-gradient(circle at 40% 30%, #fff, #f1ecff); color: var(--navy); box-shadow: 0 .6rem 1.4rem rgba(0, 0, 0, .35); }
+.dial-label { font-family: var(--f-pixel); font-size: .5rem; letter-spacing: .15rem; color: var(--pink); }
+.dial-d { margin: .45rem 0 .3rem; font-family: var(--f-title); font-weight: 400; font-size: 3.4rem; line-height: 1; }
+.dial-d.tick { animation: dTick .18s ease-out; }
+@keyframes dTick { from { transform: scale(1.12); } }
+.dial-date { font-size: .9rem; font-weight: 700; letter-spacing: .08rem; color: rgba(43, 34, 80, .6); font-variant-numeric: tabular-nums; }
+.di-hint { margin-top: 2.6rem; font-size: 1.25rem; font-weight: 600; color: rgba(255, 255, 255, .85); }
+.di-hint b { color: #ff8cc0; font-weight: 800; }
+.di-keys { margin-top: .9rem; font-family: var(--f-body); font-size: .78rem; font-weight: 700; letter-spacing: .14rem; color: rgba(255, 255, 255, .4); }
+.di-keys button { font: inherit; letter-spacing: inherit; color: #fff; padding: .45rem .8rem; border-radius: 1rem; background: rgba(255, 255, 255, .12); transition: background .2s; }
+.di-keys button:hover, .di-keys button:focus-visible { background: var(--pink); }
+.di-target { position: absolute; bottom: 2.4rem; font-size: .95rem; font-weight: 600; letter-spacing: .2rem; color: rgba(255, 255, 255, .45); }
+/* D-DAY 도착 */
+#intro.done .dial-ring { background: conic-gradient(var(--pink), var(--violet), var(--pink)); }
+#intro.done .dial-d { color: var(--pink); }
+#intro.done .di-glow { animation: ddayGlow .9s ease-out; }
+@keyframes ddayGlow { 30% { opacity: 1; transform: scale(1.25); } }
+#intro.done .dial { animation: ddayPop .6s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes ddayPop { 40% { transform: scale(1.06); } }
+#intro.off { animation: introOff .8s ease forwards; pointer-events: none; }
+@keyframes introOff { to { opacity: 0; transform: scale(1.08); } }
 
 /* =====================================================
    1.5 게임사 로고 화면 (SGC GAMES) : 검은 화면 + 심플한 로고
@@ -92,7 +111,7 @@ img { user-select: none; -webkit-user-drag: none; }
    ===================================================== */
 #poster {
   position: fixed; inset: 0; overflow: hidden; visibility: hidden;
-  background: linear-gradient(125deg, #ffd0e6 0%, #f7e4fb 22%, #c9e6ff 48%, #cff6e6 74%, #fff0b8 100%);
+  background: linear-gradient(125deg, #ffd9ec 0%, #f6e8ff 26%, #e2e6ff 52%, #efe2ff 76%, #ffe4f1 100%);
   background-size: 320% 320%; animation: bgMove 24s ease-in-out infinite;
 }
 @keyframes bgMove { 0%, 100% { background-position: 0% 40%; } 50% { background-position: 100% 60%; } }
@@ -116,7 +135,7 @@ img { user-select: none; -webkit-user-drag: none; }
 @keyframes bigScroll { to { transform: translateX(-50%); } }
 /* 소환 마법진 */
 /* 로고 오른쪽 ~ 룰렛 왼쪽 사이 빈 공간 한가운데 (화면 폭이 바뀌어도 그 사이에 위치) */
-.mcircle { position: absolute; left: calc(6rem + 50%); top: 12rem; width: 21rem; height: 21rem; margin: -10.5rem 0 0 -10.5rem; opacity: .6;
+.mcircle { position: absolute; left: calc(4rem + 50%); top: 12.5rem; width: 19rem; height: 19rem; margin: -9.5rem 0 0 -9.5rem; opacity: .45;
   transition: opacity .6s; }
 /* 마법진 뒤 분홍빛 (회전하는 선에 필터를 걸지 않아서 맥북 같은 고해상도 화면에서도 가볍게) */
 .mcircle::before, .mcircle::after { content: ''; position: absolute; inset: -6%; border-radius: 50%; pointer-events: none; transition: opacity .6s; }
@@ -149,15 +168,6 @@ img { user-select: none; -webkit-user-drag: none; }
 /* 왼쪽 세로 문구 */
 .side-text { position: absolute; left: 1.15rem; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl;
   font-family: var(--f-pixel); font-size: .55rem; letter-spacing: .18rem; color: rgba(43, 34, 80, .38); white-space: nowrap; }
-/* 회전 스탬프 */
-.stamp { position: absolute; left: 30%; top: 2.6rem; width: 7.5rem; height: 7.5rem; transform: rotate(-12deg); opacity: .75; }
-.stamp svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spinSlow 30s linear infinite; }
-.stamp .st-ring { fill: rgba(255, 255, 255, .55); stroke: #ff6fb0; stroke-width: 1.6; stroke-dasharray: 3 2.4; }
-.stamp .st-ring2 { fill: none; stroke: #ff6fb0; stroke-width: 1.2; }
-.stamp text { font-family: var(--f-pixel); font-size: 6.4px; fill: #ff4f9a; letter-spacing: .4px; }
-.stamp b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--f-title); font-weight: 400;
-  font-size: 1.25rem; line-height: .95; color: #ff4f9a; }
-
 /* 애니메이션풍 구름 (셀 셰이딩) */
 .cloud { position: absolute; pointer-events: none; animation: cloudDrift 18s ease-in-out infinite; }
 .cloud svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -182,13 +192,6 @@ img { user-select: none; -webkit-user-drag: none; }
 .tape-track span { padding-right: 1.6rem; }
 @keyframes tape { to { transform: translateX(-50%); } }
 
-.glass {   /* 홀로그램 크리스탈 */
-  clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%);
-  background: conic-gradient(from 30deg, rgba(255, 170, 230, .55), rgba(255, 240, 170, .5), rgba(170, 255, 230, .5), rgba(170, 200, 255, .55), rgba(220, 180, 255, .5), rgba(255, 170, 230, .55));
-}
-.g1 { width: 26rem; height: 24rem; left: 38%; top: -6%; animation: spinSlow 40s linear infinite; opacity: .7; }
-.g2 { width: 18rem; height: 16rem; left: -3%; top: 58%; animation: spinSlow 32s linear infinite reverse; opacity: .35; }
-.g3 { width: 14rem; height: 13rem; right: 1%; bottom: 4%; animation: spinSlow 26s linear infinite; opacity: .35; }
 @keyframes spinSlow { to { transform: rotate(360deg); } }
 
 #stars .st { color: #fff; font-size: 1.6rem; line-height: 1; text-shadow: 0 0 .6rem rgba(255,255,255,.9); animation: twinkle 3s ease-in-out infinite; }
@@ -196,13 +199,13 @@ img { user-select: none; -webkit-user-drag: none; }
 @keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.5) rotate(0); } 50% { opacity: 1; transform: scale(1.2) rotate(45deg); } }
 
 /* 돌아다니는 마스코트 */
-.mascot { position: absolute; left: -20rem; top: 0; width: 8.6rem; pointer-events: none; opacity: 0; transition: opacity .6s; }
+.mascot { position: absolute; left: -20rem; top: 0; width: 6.6rem; pointer-events: none; opacity: 0; transition: opacity .6s; }
 .mascot img { width: 100%; height: auto; transition: transform .6s; filter: drop-shadow(0 .8rem .6rem rgba(43, 34, 80, .18)); }
 .mascot.m-in { animation: mBob 1.6s ease-in-out infinite; }
 .mascot.m-in.m-show { opacity: 1; }
-#m2 { width: 8.2rem; }
+#m2 { width: 6.3rem; }
 #m2.m-in { animation-duration: 1.2s; animation-delay: -.5s; }
-#m3 { width: 7.6rem; }
+#m3 { width: 5.8rem; }
 #m3 img { image-rendering: pixelated; }
 #m3.m-in { animation-duration: 1.4s; animation-delay: -.9s; }
 @keyframes mBob { 0%, 100% { translate: 0 0; rotate: -4deg; } 50% { translate: 0 -1.2rem; rotate: 4deg; } }
@@ -223,7 +226,7 @@ img { user-select: none; -webkit-user-drag: none; }
 /* ---- 로고 ---- */
 .brand { left: 3.2rem; top: 2.2rem; }
 .logo { line-height: 0; outline: none; }
-.logo-svg { width: 15.5rem; height: auto; overflow: visible; cursor: pointer; animation: logoBob 3.2s ease-in-out infinite; filter: drop-shadow(0 .7rem .7rem rgba(43, 34, 80, .18)); }
+.logo-svg { width: 12.5rem; height: auto; overflow: visible; cursor: pointer; animation: logoBob 3.2s ease-in-out infinite; filter: drop-shadow(0 .7rem .7rem rgba(43, 34, 80, .18)); }
 .logo-svg .ex path { fill: var(--navy); }
 .logo-svg .ol { fill: none; stroke: #fff; stroke-width: 1.1; stroke-linejoin: round; }
 .logo-svg .sh { fill: #fff; opacity: .85; }
@@ -243,16 +246,8 @@ img { user-select: none; -webkit-user-drag: none; }
 }
 @keyframes logoBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -.6rem; } }
 .pix { position: absolute; width: .7rem; height: .7rem; z-index: 8; pointer-events: none; box-shadow: .12rem .12rem 0 var(--navy); }
-.logo-sub { margin-top: .5rem; font-size: 1.6rem; font-weight: 900; letter-spacing: .04rem; }
-/* D-DAY HUD */
-.hud { display: flex; align-items: center; gap: .6rem; margin-top: .9rem; width: 20.5rem; padding: .4rem .55rem .4rem .75rem; border-radius: .7rem;
-  background: rgba(43, 34, 80, .88); box-shadow: 0 0 0 .16rem #fff, .22rem .28rem 0 rgba(43, 34, 80, .3); }
-.hud-lv { font-family: var(--f-pixel); font-size: .55rem; line-height: 1.3; color: #ffe45e; white-space: nowrap; }
-.hud-bar { position: relative; flex: 1; height: .8rem; border-radius: .4rem; background: rgba(255, 255, 255, .18); overflow: hidden; box-shadow: inset 0 0 0 .1rem rgba(255, 255, 255, .25); }
-.hud-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: .4rem;
-  background: repeating-linear-gradient(90deg, #ff6fb0 0 .5rem, #ff8fc4 .5rem 1rem); box-shadow: 0 0 .5rem rgba(255, 111, 176, .8); transition: width 1.6s cubic-bezier(.2, .8, .2, 1) .8s; }
-.hud-d { font-family: var(--f-title); font-weight: 400; font-size: 1.25rem; line-height: 1; color: #fff; white-space: nowrap; }
-.logo-year { margin-top: .1rem; font-family: var(--f-title); font-size: 3rem; line-height: 1.1; color: var(--navy); }
+.logo-sub { margin-top: .6rem; font-size: 1.3rem; font-weight: 800; letter-spacing: .02rem; }
+.logo-year { margin-top: .05rem; font-family: var(--f-title); font-size: 2.5rem; line-height: 1.1; color: var(--navy); }
 
 /* ---- 소개 문구 / 날짜 ---- */
 .desc { left: 3.2rem; right: 34.4rem; bottom: 1.2rem; text-align: center; font-size: 1.08rem; font-weight: 500; color: rgba(43, 34, 80, .92); }
@@ -262,7 +257,7 @@ img { user-select: none; -webkit-user-drag: none; }
 .desc .meta { margin-top: .15rem; font-size: .82rem; font-weight: 500; line-height: 1.5; color: rgba(43, 34, 80, .8); white-space: nowrap; }
 .desc .meta span + span { margin-left: .65rem; padding-left: .65rem; border-left: .1rem solid rgba(43, 34, 80, .28); }
 .desc .meta b { margin-right: .25rem; font-weight: 900; color: var(--navy); }
-.info { left: 3.2rem; bottom: 13.2rem; display: flex; gap: .6rem; }
+.info { left: 3.2rem; bottom: 13.9rem; display: flex; gap: .6rem; }
 .info li { padding: .45rem .9rem; border-radius: 2rem; background: rgba(255, 255, 255, .7); font-size: .95rem; font-weight: 700; line-height: 1.3; white-space: nowrap; box-shadow: inset 0 0 0 .12rem rgba(43, 34, 80, .15); }
 .info b { color: var(--pink); margin-right: .25rem; }
 .info li.info-more { padding: 0; background: none; box-shadow: none; }
@@ -275,10 +270,10 @@ img { user-select: none; -webkit-user-drag: none; }
 @keyframes badgePop { 50% { transform: rotate(8deg) scale(1.12); } }
 .info-more button:hover { transform: scale(1.07); background: var(--pink); box-shadow: 0 0 0 .18rem #fff, .2rem .25rem 0 var(--navy); }
 @keyframes moreBob { 50% { translate: 0 -.25rem; } }
-.copy { left: 3.2rem; bottom: 22rem; font-size: 2.9rem; font-weight: 900; line-height: 1.35; }
-.mark { background: linear-gradient(transparent 58%, rgba(255, 201, 40, .85) 58%); padding: 0 .3rem; margin-left: -.3rem; }
-.date { left: 3.2rem; bottom: 16.2rem; display: flex; align-items: flex-end; gap: 1rem; }
-.d-num { font-family: var(--f-title); font-size: 5.1rem; line-height: 1; letter-spacing: -.05rem; color: var(--navy); }
+.copy { left: 3.2rem; bottom: 23.2rem; font-family: var(--f-title); font-weight: 400; font-size: 2.9rem; line-height: 1.3; letter-spacing: -.02rem; }
+.mark { color: var(--pink); background: linear-gradient(transparent 62%, rgba(255, 79, 154, .18) 62%); padding: 0 .3rem; margin-left: -.3rem; }
+.date { left: 3.2rem; bottom: 17.4rem; display: flex; align-items: flex-end; gap: 1rem; }
+.d-num { font-family: var(--f-title); font-size: 4.7rem; line-height: 1; letter-spacing: -.05rem; color: var(--navy); }
 .d-dow { font-family: var(--f-title); font-size: 1.6rem; background: var(--navy); color: #fff; padding: .35rem 1.1rem; border-radius: 2rem; margin-bottom: .7rem; }
 
 /* ---- 장소 ---- */
@@ -288,27 +283,27 @@ img { user-select: none; -webkit-user-drag: none; }
 
 /* ---- 스폰서 ---- */
 .sponsors {
-  left: 3.2rem; right: 41.6rem; bottom: 5.2rem; height: 4.4rem; padding: 0 1rem 0 1.4rem;
+  left: 3.2rem; right: 45rem; bottom: 5.4rem; height: 3.6rem; padding: 0 .8rem 0 1.3rem;
   display: flex; align-items: center; justify-content: space-between; gap: .8rem;
   background: rgba(255, 255, 255, .55); backdrop-filter: blur(.6rem); border-radius: 2.2rem;
-  font-size: 1.15rem; font-weight: 700;
+  font-size: 1rem; font-weight: 700;
 }
 .sp-bar { width: .15rem; height: 1.8rem; background: rgba(43, 34, 80, .3); margin: 0 .5rem; }
 .sp-label { opacity: .7; margin-right: .4rem; }
-.sp-logo { height: 3.3rem; padding: 0 .75rem; background: #fff; border-radius: 1.9rem; display: flex; align-items: center; cursor: pointer; outline: none;
+.sp-logo { height: 2.7rem; padding: 0 .75rem; background: #fff; border-radius: 1.9rem; display: flex; align-items: center; cursor: pointer; outline: none;
   transition: transform .25s cubic-bezier(.2, 1.6, .4, 1), box-shadow .25s; }
 .sp-logo:hover, .sp-logo:focus-visible, .sp-logo.on { transform: translateY(-.35rem) scale(1.06); box-shadow: 0 0 0 .18rem var(--pink), 0 .6rem 1rem rgba(43, 34, 80, .2); }
-.sp-logo img { height: 2.9rem; width: auto; }
+.sp-logo img { height: 2.4rem; width: auto; }
 .sp-logo[data-logo] { min-width: 6rem; justify-content: center; font-size: .92rem; font-weight: 900; letter-spacing: .08rem; color: var(--navy); white-space: nowrap; }
 .sp-logo.has-img { min-width: 0; padding: 0 .75rem; }
-.sp-logo.has-img img { height: 1.85rem; width: auto; max-width: 6.4rem; object-fit: contain; }
-.sp-logo.has-img.tall img { height: 2.7rem; }     /* 세로형 로고(에픽 등)는 조금 크게 */
+.sp-logo.has-img img { height: 1.5rem; width: auto; max-width: 5.4rem; object-fit: contain; }
+.sp-logo.has-img.tall img { height: 2.2rem; }     /* 세로형 로고(에픽 등)는 조금 크게 */
 .sp-slot { height: 3.8rem; width: 7rem; border: .12rem dashed rgba(43, 34, 80, .35); border-radius: 1.9rem; display: flex; align-items: center; justify-content: center; font-size: .95rem; letter-spacing: .15rem; opacity: .55; }
 
 /* =====================================================
    4. 캐릭터 (호버 → 춤)
    ===================================================== */
-.chars { right: 2.6rem; bottom: 11.6rem; width: 43rem; aspect-ratio: 1237 / 560; cursor: pointer; }
+.chars { right: 3.6rem; bottom: 12.4rem; width: 38rem; aspect-ratio: 1237 / 560; cursor: pointer; }
 /* 캐릭터 이미지 2장(정지 + 춤)은 그림자가 파일 안에 들어 있어서 그만큼 바깥 여백이 있음 (원래 1237×560 → 1357×670)
    → 여백만큼 바깥으로 넓혀서 캐릭터 위치는 그대로 */
 .chars-img, .troupe img { position: absolute; left: -4.8504%; top: -5.3571%; width: 109.7009%; height: 119.6429%; max-width: none; pointer-events: none; }
@@ -385,14 +380,14 @@ img { user-select: none; -webkit-user-drag: none; }
 .np-fallback small { display: block; margin-top: .5rem; font-size: .8rem; font-weight: 500; opacity: .75; }
 .np.fail .np-fallback { display: flex; }
 .np-eq { display: flex; align-items: flex-end; gap: .2rem; height: 1rem; margin: .5rem .2rem 0; }
-.np-eq i { flex: 1; height: 25%; border-radius: .2rem; background: linear-gradient(#ff4f9a, #ffc928); }
+.np-eq i { flex: 1; height: 25%; border-radius: .2rem; background: linear-gradient(#ff4f9a, #7a5cff); }
 .np.show:not(.fail) .np-eq i { animation: eq .45s ease-in-out infinite alternate; }
 @keyframes eq { to { height: 100%; } }
 
 /* =====================================================
    5. 룰렛
    ===================================================== */
-.roulette { right: 2.4rem; top: 3.2rem; width: 26rem; height: 26rem; transform: scale(.8); transform-origin: 100% 0; }
+.roulette { right: 3.2rem; top: 3rem; width: 26rem; height: 26rem; transform: scale(.64); transform-origin: 100% 0; }
 
 /* 뒤에서 도는 무지개 빛 */
 .r-halo { position: absolute; inset: -3.5rem; border-radius: 50%; pointer-events: none;
@@ -404,7 +399,7 @@ img { user-select: none; -webkit-user-drag: none; }
 /* 홀로그램 테두리 + 별 전구 */
 .r-rim {
   position: absolute; inset: 0; border-radius: 50%;
-  background: conic-gradient(#ff9ad5, #ffd36e, #8ff0d0, #8fc8ff, #c9a2ff, #ff9ad5);
+  background: conic-gradient(#ff9ad5, #c9a2ff, #9db8ff, #b98cff, #ff9ad5);
   box-shadow: 0 0 0 .35rem #fff, 0 0 0 .6rem var(--navy), 0 1.8rem 3rem rgba(43, 34, 80, .35), inset 0 0 0 .25rem rgba(255, 255, 255, .6);
   animation: spinSlow 24s linear infinite;
 }

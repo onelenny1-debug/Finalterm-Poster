@@ -1,6 +1,6 @@
 /* =====================================================
    SGC 2027 무빙 웹포스터  (jQuery)
-   1) 코인 인트로   2) 포스터 등장   3) 룰렛   4) 캐릭터 호버 춤
+   1) D-DAY 다이얼 인트로   2) 포스터 등장   3) 룰렛   4) 캐릭터 호버 춤
    5) QR 고양이     6) 마스코트 이동  7) 배경 패럴랙스
    ===================================================== */
 $(function () {
@@ -10,13 +10,13 @@ $(function () {
      t: 칸 이름(결과 카드에도 그대로 나옴) / r: 등급 SSR·SR·R / c: 칸 색 (SSR 은 무지개 홀로그램) */
   var ITEMS = [
     { t: '콜라보 카페',   r: 'SR',  c: '#ff7fbf' },
-    { t: '굿즈 샵',       r: 'R',   c: '#6cc4ff' },
+    { t: '굿즈 샵',       r: 'R',   c: '#9db8ff' },
     { t: '성우 토크쇼',   r: 'SSR', c: '#ffc93c' },
     { t: '코스프레 무대', r: 'SR',  c: '#ad86ff' },
-    { t: '스탬프 투어',   r: 'R',   c: '#4fd6bd' },
+    { t: '스탬프 투어',   r: 'R',   c: '#c4b2ff' },
     { t: '경품 추첨',     r: 'SSR', c: '#ffc93c' },
     { t: '게임 체험존',   r: 'SR',  c: '#ff7fbf' },
-    { t: '인디게임 존',   r: 'R',   c: '#6cc4ff' }
+    { t: '인디게임 존',   r: 'R',   c: '#9db8ff' }
   ];
   /* ---------- 스폰서 카드 내용 (로고의 data-key 와 연결)
      대표 이미지는 img/game_키.jpg 로 넣으면 자동 표시 (없으면 아래 색으로 만든 카드) ---------- */
@@ -39,75 +39,153 @@ $(function () {
   var BGM_ID   = 'DYgER2Tq50o';  // BGM (Doodle - Zachz Winner) → 소리 담당, NOW PLAYING 카드
   var BGM_VOLUME = 70;
   var FADE_IN_MS = 1200, FADE_OUT_MS = 800;   // 호버 BGM 페이드 인/아웃 시간
-  var COUNT_FROM = 10;
 
-  /* =====================================================
-     소리 : 동전 삽입 (Web Audio, 파일 필요 없음)
-     ===================================================== */
   var AC = null;
   var muted = false;
   try { muted = localStorage.getItem('sgc-muted') === '1'; } catch (e) {}
-  function coinSound() {
+
+  /* =====================================================
+     1) 인트로 : D-DAY 다이얼
+        - 다이얼을 시계 방향으로 돌리면(드래그 · 스크롤 · 방향키) 남은 날짜가 하루씩 줄어듦
+        - 한 바퀴 = 오늘부터 행사 날까지. D-DAY 가 되면 로고 화면 → 포스터
+     ===================================================== */
+  var EVENT_DAY = new Date(2027, 5, 7);                                   // 행사 날 (월은 0부터 → 5 = 6월)
+  var now = new Date(), TODAY = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var D0 = Math.max(0, Math.round((EVENT_DAY - TODAY) / 86400000));      // 오늘 기준 남은 날
+  var TURN = 360;                                                         // 한 바퀴 돌리면 D-DAY
+  var rot = 0, daysLeft = D0, dialDone = false, introStarted = false;
+  var $dial = $('#dial'), $knob = $('#dialKnob');
+
+  // 바깥 눈금 60개 그리기 (5칸마다 굵게)
+  (function drawTicks() {
+    var html = '';
+    for (var i = 0; i < 60; i++) {
+      var a = i * 6 * Math.PI / 180, big = i % 5 === 0, r1 = 97, r2 = big ? 88 : 92;
+      html += '<line class="' + (big ? 'major' : '') + '" data-i="' + i + '" x1="' + (Math.sin(a) * r1).toFixed(2) + '" y1="' + (-Math.cos(a) * r1).toFixed(2) +
+              '" x2="' + (Math.sin(a) * r2).toFixed(2) + '" y2="' + (-Math.cos(a) * r2).toFixed(2) + '"/>';
+    }
+    $('#dialTicks').html(html);
+  })();
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmt(d) { return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()); }
+
+  function dialClick() {                            // 다이얼 "딸깍" 소리 (아주 짧고 작게)
+    if (muted) return;
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      var t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+      o.type = 'triangle'; o.frequency.value = 1800 + Math.random() * 300;
+      g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.035);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.04);
+    } catch (e) {}
+  }
+  function ddayChime() {                            // D-DAY 도착 소리
     if (muted) return;
     try {
       AC = AC || new (window.AudioContext || window.webkitAudioContext)();
       var t = AC.currentTime;
-      var tone = function (f, s, d, v) {
-        var o = AC.createOscillator(), g = AC.createGain();
-        o.type = 'square'; o.frequency.value = f;
-        g.gain.setValueAtTime(v, t + s);
-        g.gain.exponentialRampToValueAtTime(0.001, t + s + d);
-        o.connect(g); g.connect(AC.destination);
-        o.start(t + s); o.stop(t + s + d + 0.02);
-      };
-      tone(987.77, 0, 0.09, 0.13);   // B5
-      tone(1318.5, 0.09, 0.55, 0.13); // E6
-      tone(1975.5, 0.09, 0.4, 0.04);
-    } catch (e) { /* 소리 미지원 환경은 무시 */ }
+      $.each([659.3, 880, 1318.5], function (i, f) {
+        var o = AC.createOscillator(), g = AC.createGain(), s = t + i * 0.09;
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(0.09, s + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, s + 1.1);
+        o.connect(g); g.connect(AC.destination); o.start(s); o.stop(s + 1.2);
+      });
+    } catch (e) {}
   }
 
-  /* =====================================================
-     1) 인트로 : CONTINUE? 10 → 0
-     ===================================================== */
-  var $intro = $('#intro'), $count = $('#count');
-  var left = COUNT_FROM, timer = null, started = false;
-
-  function runCount() {
-    clearInterval(timer);
-    left = COUNT_FROM;
-    $intro.removeClass('over');
-    $('.i-q').text('CONTINUE?');
-    $count.text(left);
-    timer = setInterval(function () {
-      if (started) return;
-      left--;
-      if (left < 0) { gameOver(); return; }
-      $count.text(left).removeClass('tick'); void $count[0].offsetWidth; $count.addClass('tick');
-    }, 1000);
+  var lastClick = 0;
+  function setRot(r) {                              // 다이얼 각도 → 화면 전체 갱신
+    if (dialDone) return;
+    rot = Math.max(0, Math.min(TURN, r));
+    var p = rot / TURN;
+    $knob.css('transform', 'rotate(' + rot + 'deg)');
+    $('#dialRing')[0].style.setProperty('--p', p.toFixed(4));
+    var d = D0 - Math.round(p * D0);
+    if (d !== daysLeft) {
+      daysLeft = d;
+      var shown = new Date(EVENT_DAY.getTime() - d * 86400000);       // 다이얼이 가리키는 날짜
+      $('#dialD').text(d > 0 ? 'D-' + d : 'D-DAY').removeClass('tick');
+      void $('#dialD')[0].offsetWidth; $('#dialD').addClass('tick');
+      $('#dialDate').text(fmt(shown));
+      $dial.attr('aria-valuenow', d);
+      if (Date.now() - lastClick > 28) { dialClick(); lastClick = Date.now(); }
+    }
+    // 지나온 눈금은 핑크로
+    var upto = Math.floor(p * 60);
+    $('#dialTicks line').each(function (i) { $(this).toggleClass('passed', i < upto); });
+    if (d === 0) arrive();
   }
-  function gameOver() {
-    clearInterval(timer);
-    $intro.addClass('over');
-    $('.i-q').text('GAME OVER');
-    setTimeout(function () { if (!started) runCount(); }, 1800);
-  }
-  function select(which) {
-    $('#yes, #no').removeClass('sel');
-    $(which).addClass('sel');
-  }
-  function start() {
-    if (started) return;
-    started = true;
-    clearInterval(timer);
-    coinSound();
-    $('#flash').addClass('go');
-    $('#credit').addClass('show');
+  function arrive() {                               // D-DAY 도착 → 로고 화면 → 포스터
+    if (dialDone) return;
+    dialDone = true;
+    $('#dialD').text('D-DAY'); $('#dialDate').text(fmt(EVENT_DAY) + ' MON');
+    $('#diHint').html('<b>SGC 2027</b> 행사 날 도착!');
+    $('#intro').addClass('done');
+    ddayChime();
     setTimeout(function () {
-      playSplash(showPoster);                // 코인 → 로고 → 포스터
-      $intro.addClass('off');
-    }, 750);
-    setTimeout(function () { $intro.remove(); }, 1700);
+      playSplash(showPoster);
+      $('#intro').addClass('off');
+    }, 1100);
+    setTimeout(function () { $('#intro').remove(); }, 2000);
   }
+  function wake() {                                 // 처음 만졌을 때 : 흔들림 힌트 끄기 + 소리 준비
+    if (introStarted) return;
+    introStarted = true;
+    $dial.removeClass('idle');
+    try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.resume) AC.resume(); } catch (e) {}
+  }
+
+  // 드래그 : 다이얼 중심에서 마우스까지의 각도(Math.atan2)가 바뀐 만큼 돌림
+  var dragging = false, lastAng = 0;
+  function angleOf(e) {
+    var o = $dial.offset(), cx = o.left + $dial.outerWidth() / 2, cy = o.top + $dial.outerHeight() / 2;
+    return Math.atan2(e.pageY - cy, e.pageX - cx) * 180 / Math.PI;
+  }
+  $dial.on('pointerdown', function (e) {
+    wake(); dragging = true; lastAng = angleOf(e);
+    try { this.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  $dial.on('pointermove', function (e) {
+    if (!dragging) return;
+    var a = angleOf(e), delta = a - lastAng;
+    if (delta > 180) delta -= 360;                  // -180 ~ 180 사이로 맞추기 (경계 넘을 때 튀지 않게)
+    if (delta < -180) delta += 360;
+    lastAng = a;
+    setRot(rot + delta);
+  });
+  $dial.on('pointerup pointercancel', function () { dragging = false; });
+  // 스크롤로 돌리기
+  $('#intro').on('wheel', function (e) {
+    e.preventDefault(); wake();
+    setRot(rot + e.originalEvent.deltaY * 0.35);
+  });
+  // 키보드 : → ↑ 하루씩 / Space·Enter 자동
+  $(document).on('keydown.dial', function (e) {
+    if (dialDone) { $(document).off('keydown.dial'); return; }
+    var step = TURN / Math.max(D0, 1);
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { wake(); setRot(rot + step * (e.shiftKey ? 10 : 1)); e.preventDefault(); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { wake(); setRot(rot - step * (e.shiftKey ? 10 : 1)); e.preventDefault(); }
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); autoTurn(); }
+  });
+  // AUTO : 남은 만큼 부드럽게 끝까지 돌림
+  function autoTurn() {
+    wake();
+    if (dialDone) return;
+    var from = rot, dur = 1600, t0 = performance.now();
+    (function step(t) {
+      var k = Math.min(1, (t - t0) / dur), ease = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      setRot(from + (TURN - from) * ease);
+      if (k < 1 && !dialDone) requestAnimationFrame(step);
+    })(t0);
+  }
+  $('#dialAuto').on('click', function (e) { e.stopPropagation(); autoTurn(); });
+
+  // 처음 화면 : 오늘 날짜와 남은 날 표시
+  $dial.addClass('idle').attr('aria-valuemax', D0).attr('aria-valuenow', D0);
+  $('#dialD').text(D0 > 0 ? 'D-' + D0 : 'D-DAY');
+  $('#dialDate').text(fmt(TODAY));
+  if (D0 === 0) { $('#diHint').html('오늘이 <b>D-DAY</b>! 다이얼을 눌러 입장'); $dial.on('click', arrive); }
 
   /* =====================================================
      1.5) 게임사 로고 화면 : SGC GAMES → 메인 포스터
@@ -143,14 +221,6 @@ $(function () {
     $(document).on('keydown.splash', function (e) { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') finish(); });
   }
 
-  $('#yes').on('mouseenter focus', function () { select(this); }).on('click', start);
-  $('#no').on('mouseenter focus', function () { select(this); }).on('click', function () { if (!started) gameOver(); });
-  $(document).on('keydown', function (e) {
-    if (started) return;
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { select($('#yes').hasClass('sel') ? '#no' : '#yes'); }
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#yes').hasClass('sel') ? start() : gameOver(); }
-  });
-  runCount();
 
   /* =====================================================
      2) 포스터 등장
@@ -165,7 +235,7 @@ $(function () {
   }
 
   /* ---------- 배경 반짝이 별 ---------- */
-  var starHtml = '', SHAPES = ['✦', '✦', '✦', '★', '♥', '♪', '✚', '◆'], SCOL = ['#fff', '#fff', '#ff86c0', '#ffd34d', '#8fc8ff', '#b590ff'];
+  var starHtml = '', SHAPES = ['✦', '✦', '✦', '★', '♥', '♪', '✚', '◆'], SCOL = ['#fff', '#fff', '#ff86c0', '#ffb3d6', '#b590ff', '#9db8ff'];
   for (var i = 0; i < 16; i++) {
     var col = SCOL[Math.floor(Math.random() * SCOL.length)];
     starHtml += '<span class="st' + (col === '#fff' ? '' : ' c') + '" style="color:' + col + ';left:' + (Math.random() * 98).toFixed(1) + '%;top:' + (Math.random() * 96).toFixed(1) +
@@ -174,15 +244,6 @@ $(function () {
   }
   $('#stars').html(starHtml);
 
-  /* ---------- D-DAY HUD : 행사까지 남은 날 ---------- */
-  (function dday() {
-    var EVENT = new Date(2027, 5, 7), START = new Date(2026, 0, 1);       // 진행 바: 2026년 1월 1일 → 행사일
-    var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var d = Math.round((EVENT - today) / 86400000);
-    $('#dday').text(d > 0 ? 'D-' + d : d === 0 ? 'D-DAY' : 'END');
-    var pct = Math.max(6, Math.min(100, (today - START) / (EVENT - START) * 100));
-    setTimeout(function () { $('#hudFill').css('width', pct.toFixed(1) + '%'); }, 50);
-  })();
 
   /* ---------- 흩날리는 벚꽃잎 · 하트 ---------- */
   var petalHtml = '';

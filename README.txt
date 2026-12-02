@@ -35,7 +35,7 @@ SGC 2027 무빙 웹포스터  (HTML + CSS + jQuery)
                           ※ 유튜브는 웹 서버로 열어야 재생됨 (VS Code Live Server 등). 재생이 막히면 사진이 그대로 흔들림
   BGM 페이드 시간:        js/main.js 의 FADE_IN_MS, FADE_OUT_MS (밀리초) / 음소거 상태는 브라우저에 기억됨
   로고 화면(SGC GAMES):   index.html 의 <section id="splash"> / 머무는 시간은 js/main.js 의 SPLASH_HOLD (클릭·Enter 로 건너뛰기)
-  인트로 카운트:          js/main.js 의 COUNT_FROM
+  인트로 D-DAY 다이얼:    index.html 의 <section id="intro"> / js/main.js 의 EVENT_DAY(행사 날), TURN(몇 도 돌리면 D-DAY)
   색상:                   css/style.css 맨 위 :root
   스폰서 추가:            index.html 의 <span class="sp-slot">LOGO</span> 자리를
                           <span class="sp-logo"><img src="img/파일명.png"></span> 로 교체
