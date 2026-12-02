@@ -258,7 +258,10 @@ img { user-select: none; -webkit-user-drag: none; }
 .desc { left: 3.2rem; right: 34.4rem; bottom: 1.2rem; text-align: center; font-size: 1.08rem; font-weight: 500; color: rgba(43, 34, 80, .92); }
 .desc p { line-height: 1.6; }
 .desc b { font-weight: 900; color: var(--navy); }
-.desc .host { margin-left: .8rem; padding-left: .8rem; border-left: .12rem solid rgba(43, 34, 80, .3); font-weight: 700; }
+/* 주최 · 주관 · 후원 · 참여 · 문의 · 웹사이트 한 줄 */
+.desc .meta { margin-top: .15rem; font-size: .82rem; font-weight: 500; line-height: 1.5; color: rgba(43, 34, 80, .8); white-space: nowrap; }
+.desc .meta span + span { margin-left: .65rem; padding-left: .65rem; border-left: .1rem solid rgba(43, 34, 80, .28); }
+.desc .meta b { margin-right: .25rem; font-weight: 900; color: var(--navy); }
 .info { left: 3.2rem; bottom: 13.2rem; display: flex; gap: .6rem; }
 .info li { padding: .45rem .9rem; border-radius: 2rem; background: rgba(255, 255, 255, .7); font-size: .95rem; font-weight: 700; line-height: 1.3; white-space: nowrap; box-shadow: inset 0 0 0 .12rem rgba(43, 34, 80, .15); }
 .info b { color: var(--pink); margin-right: .25rem; }
