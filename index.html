@@ -6,7 +6,7 @@
 <title>SGC 2027 | Subculture Game Convention</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Noto+Sans+KR:wght@500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Unbounded:wght@500;700;900&family=Noto+Sans+KR:wght@500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="css/reset.css">
 <link rel="stylesheet" href="css/style.css">
@@ -40,7 +40,7 @@
     </div>
   </div>
   <p class="di-hint" id="diHint">다이얼을 <b>시계 방향</b>으로 돌려 행사 날로!</p>
-  <p class="di-keys">DRAG ↻ &nbsp;·&nbsp; SCROLL &nbsp;·&nbsp; ← → &nbsp;·&nbsp; <button type="button" id="dialAuto">AUTO ▶</button></p>
+  <p class="di-keys">DRAG ↻ &nbsp;·&nbsp; SCROLL &nbsp;·&nbsp; ARROW KEYS &nbsp;·&nbsp; <button type="button" id="dialAuto">AUTO ▶</button></p>
   <p class="di-target">2027.06.07 MON &nbsp;|&nbsp; DAEGU EXCO</p>
 </section>
 
@@ -50,6 +50,8 @@
   <!-- 배경 -->
   <div class="bg">
     <i class="grid"></i>
+    <!-- 3D 원근 바닥 (rotateX 로 눕힌 격자가 앞으로 흘러옴) -->
+    <div class="floor"><i></i></div>
     <div class="cloud cl-1"><svg viewBox="0 0 300 140" aria-hidden="true"><g fill="#e4dcff"><circle cx="70" cy="92" r="42"/><circle cx="130" cy="70" r="56"/><circle cx="196" cy="84" r="46"/><circle cx="246" cy="104" r="32"/><rect x="40" y="96" width="232" height="40" rx="20"/></g><g fill="#fff"><circle cx="66" cy="84" r="40"/><circle cx="128" cy="60" r="54"/><circle cx="192" cy="74" r="44"/><circle cx="242" cy="96" r="30"/><rect x="34" y="86" width="234" height="38" rx="19"/></g><g fill="#fff" opacity=".9"><circle cx="112" cy="40" r="10"/><circle cx="178" cy="58" r="6"/></g><path d="M40 118 Q150 132 266 114" stroke="#d3c6ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg></div>
     <div class="cloud cl-2"><svg viewBox="0 0 300 140" aria-hidden="true"><g fill="#e4dcff"><circle cx="70" cy="92" r="42"/><circle cx="130" cy="70" r="56"/><circle cx="196" cy="84" r="46"/><circle cx="246" cy="104" r="32"/><rect x="40" y="96" width="232" height="40" rx="20"/></g><g fill="#fff"><circle cx="66" cy="84" r="40"/><circle cx="128" cy="60" r="54"/><circle cx="192" cy="74" r="44"/><circle cx="242" cy="96" r="30"/><rect x="34" y="86" width="234" height="38" rx="19"/></g><g fill="#fff" opacity=".9"><circle cx="112" cy="40" r="10"/><circle cx="178" cy="58" r="6"/></g><path d="M40 118 Q150 132 266 114" stroke="#d3c6ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg></div>
     <div class="cloud cl-3"><svg viewBox="0 0 300 140" aria-hidden="true"><g fill="#e4dcff"><circle cx="70" cy="92" r="42"/><circle cx="130" cy="70" r="56"/><circle cx="196" cy="84" r="46"/><circle cx="246" cy="104" r="32"/><rect x="40" y="96" width="232" height="40" rx="20"/></g><g fill="#fff"><circle cx="66" cy="84" r="40"/><circle cx="128" cy="60" r="54"/><circle cx="192" cy="74" r="44"/><circle cx="242" cy="96" r="30"/><rect x="34" y="86" width="234" height="38" rx="19"/></g><g fill="#fff" opacity=".9"><circle cx="112" cy="40" r="10"/><circle cx="178" cy="58" r="6"/></g><path d="M40 118 Q150 132 266 114" stroke="#d3c6ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg></div>
@@ -110,23 +112,44 @@
       <span class="qr-label" id="qrLabel">CLICK ME!!</span>
     </div>
 
-    <!-- 소개 문구 + 날짜 -->
-    <div class="copy pop" data-d="3">
-      <p><span class="mark">서브컬처 × 게임</span></p>
-      <p>종합 컨벤션</p>
+    <!-- 큰 제목 : 영문 대형 타이포 + 한글 제목 -->
+    <div class="copy pop" data-d="2">
+      <p class="hl-en">SUBCULTURE</p>
+      <p class="hl-en hl-out">GAME CONVENTION</p>
+      <p class="hl-ko"><span class="mark">서브컬처 × 게임</span> 종합 컨벤션</p>
     </div>
-    <p class="lead pop" data-d="3">게임 · 애니메이션 · 버추얼까지,<br>서브컬처 팬과 개발사가 한자리에 모이는 하루</p>
-    <div class="date pop" data-d="4">
-      <span class="d-num">2027.06.07</span>
-      <span class="d-dow">MON</span>
+    <p class="lead pop" data-d="3">게임 · 애니메이션 · 버추얼까지, 서브컬처 팬과 개발사가 한자리에 모이는 하루</p>
+
+    <!-- 3D 입장권 (14주차 3D Perspective)
+         부모(.ticket-wrap)에 perspective, 카드(.ticket)는 preserve-3d,
+         앞면/뒷면은 backface-visibility: hidden, 뒷면은 rotateY(180deg) → 마우스를 올리면 뒤집힘 -->
+    <div class="ticket-wrap pop" data-d="4">
+      <div class="ticket" id="ticket">
+        <div class="tk-face tk-front">
+          <div class="tk-main">
+            <span class="tk-label">ADMIT ONE &nbsp;·&nbsp; SGC 2027</span>
+            <div class="date">
+              <span class="d-num">2027.06.07</span>
+              <span class="d-dow">MON</span>
+            </div>
+            <div class="venue">
+              <b>DAEGU EXCO</b>
+              <span>대구 엑스코 &nbsp;·&nbsp; OPEN 10:00 – 19:00</span>
+            </div>
+          </div>
+          <div class="tk-stub"><span>HOVER TO FLIP ↻</span></div>
+        </div>
+        <div class="tk-face tk-back">
+          <span class="tk-label">TICKET INFO</span>
+          <ul class="info">
+            <li>입장료 <b>12,000원~</b></li>
+            <li>전체 관람가</li>
+            <li>사전 예매 진행 중</li>
+          </ul>
+          <div class="info-more"><button type="button" id="openGuide">행사 안내 자세히 보기 ▶</button><span class="new-badge">NEW!</span></div>
+        </div>
+      </div>
     </div>
-    <ul class="info pop" data-d="4">
-      <li><b>OPEN</b> 10:00 – 19:00</li>
-      <li>전체 관람가</li>
-      <li>사전 예매 진행 중</li>
-      <li>입장료 <b>12,000원~</b></li>
-      <li class="info-more"><button type="button" id="openGuide">행사 안내 ▶</button><span class="new-badge">NEW!</span></li>
-    </ul>
 
     <!-- 캐릭터 (마우스 호버 → 춤) -->
     <div class="chars pop" id="chars" data-d="5">
@@ -177,11 +200,6 @@
       <p class="r-hint" id="rHint">CLICK TO PULL!</p>
     </div>
 
-    <!-- 장소 -->
-    <div class="venue pop" data-d="7">
-      <b>DAEGU EXCO</b>
-      <span>대구 엑스코</span>
-    </div>
 
     <!-- 스폰서 -->
     <footer class="sponsors pop" data-d="8">
