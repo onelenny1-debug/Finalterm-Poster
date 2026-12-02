@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SGC 2027 | Subculture Game Convention</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Noto+Sans+KR:wght@500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= 1. 인트로 (INSERT COIN) ================= -->
+<!-- ================= 1.5 게임사 로고 화면 (SGC GAMES) ================= -->
+<section id="splash" aria-label="SGC GAMES">
+  <div class="dcd">
+    <b class="dcd-word">SGC</b>
+    <i class="dcd-line"></i>
+    <span class="dcd-sub">GAMES</span>
+  </div>
+  <p class="dcd-skip">CLICK TO SKIP</p>
+</section>
+
+
+<section id="intro">
+  <div class="scan"></div>
+  <div class="intro-inner">
+    <p class="i-q">CONTINUE?</p>
+    <p class="i-count" id="count">10</p>
+    <p class="i-coin">INSERT COIN</p>
+    <div class="i-choice">
+      <button type="button" class="opt sel" id="yes"><span class="cur">&#9654;</span>YES</button>
+      <button type="button" class="opt" id="no"><span class="cur">&#9654;</span>NO</button>
+    </div>
+    <p class="i-hint">CLICK YES &nbsp;/&nbsp; &larr; &rarr; ENTER</p>
+  </div>
+  <div class="i-credit" id="credit">CREDIT 01</div>
+  <div class="i-flash" id="flash"></div>
+</section>
+
+<!-- ================= 2. 메인 포스터 ================= -->
+<main id="poster">
+
+  <!-- 배경 -->
+  <div class="bg">
+    <i class="grid"></i>
+    <div class="cloud cl-1"><svg viewBox="0 0 300 140" aria-hidden="true"><g fill="#e4dcff"><circle cx="70" cy="92" r="42"/><circle cx="130" cy="70" r="56"/><circle cx="196" cy="84" r="46"/><circle cx="246" cy="104" r="32"/><rect x="40" y="96" width="232" height="40" rx="20"/></g><g fill="#fff"><circle cx="66" cy="84" r="40"/><circle cx="128" cy="60" r="54"/><circle cx="192" cy="74" r="44"/><circle cx="242" cy="96" r="30"/><rect x="34" y="86" width="234" height="38" rx="19"/></g><g fill="#fff" opacity=".9"><circle cx="112" cy="40" r="10"/><circle cx="178" cy="58" r="6"/></g><path d="M40 118 Q150 132 266 114" stroke="#d3c6ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg></div>
+    <div class="cloud cl-2"><svg viewBox="0 0 300 140" aria-hidden="true"><g fill="#e4dcff"><circle cx="70" cy="92" r="42"/><circle cx="130" cy="70" r="56"/><circle cx="196" cy="84" r="46"/><circle cx="246" cy="104" r="32"/><rect x="40" y="96" width="232" height="40" rx="20"/></g><g fill="#fff"><circle cx="66" cy="84" r="40"/><circle cx="128" cy="60" r="54"/><circle cx="192" cy="74" r="44"/><circle cx="242" cy="96" r="30"/><rect x="34" y="86" width="234" height="38" rx="19"/></g><g fill="#fff" opacity=".9"><circle cx="112" cy="40" r="10"/><circle cx="178" cy="58" r="6"/></g><path d="M40 118 Q150 132 266 114" stroke="#d3c6ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg></div>
+    <div class="cloud cl-3"><svg viewBox="0 0 300 140" aria-hidden="true"><g fill="#e4dcff"><circle cx="70" cy="92" r="42"/><circle cx="130" cy="70" r="56"/><circle cx="196" cy="84" r="46"/><circle cx="246" cy="104" r="32"/><rect x="40" y="96" width="232" height="40" rx="20"/></g><g fill="#fff"><circle cx="66" cy="84" r="40"/><circle cx="128" cy="60" r="54"/><circle cx="192" cy="74" r="44"/><circle cx="242" cy="96" r="30"/><rect x="34" y="86" width="234" height="38" rx="19"/></g><g fill="#fff" opacity=".9"><circle cx="112" cy="40" r="10"/><circle cx="178" cy="58" r="6"/></g><path d="M40 118 Q150 132 266 114" stroke="#d3c6ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg></div>
+    <div id="petals"></div>
+    <!-- 소환 마법진 : 캐릭터 뒤에서 천천히 회전, 호버/룰렛 때 빛나며 빨라짐 -->
+    <div class="mcircle" aria-hidden="true">
+      <svg viewBox="-100 -100 200 200">
+        <defs><path id="mcText" d="M0 0 m-81 0 a81 81 0 1 1 162 0 a81 81 0 1 1 -162 0"/></defs>
+        <g class="mc-outer">
+          <circle r="97"/><circle r="85.5"/><circle r="76.5"/>
+          <g class="mc-ticks"><line x1="0.00" y1="-96.00" x2="0.00" y2="-89.00"/><line x1="8.37" y1="-95.63" x2="8.02" y2="-91.65"/><line x1="16.67" y1="-94.54" x2="15.98" y2="-90.60"/><line x1="24.85" y1="-92.73" x2="23.03" y2="-85.97"/><line x1="32.83" y1="-90.21" x2="31.47" y2="-86.45"/><line x1="40.57" y1="-87.01" x2="38.88" y2="-83.38"/><line x1="48.00" y1="-83.14" x2="44.50" y2="-77.08"/><line x1="55.06" y1="-78.64" x2="52.77" y2="-75.36"/><line x1="61.71" y1="-73.54" x2="59.14" y2="-70.48"/><line x1="67.88" y1="-67.88" x2="62.93" y2="-62.93"/><line x1="73.54" y1="-61.71" x2="70.48" y2="-59.14"/><line x1="78.64" y1="-55.06" x2="75.36" y2="-52.77"/><line x1="83.14" y1="-48.00" x2="77.08" y2="-44.50"/><line x1="87.01" y1="-40.57" x2="83.38" y2="-38.88"/><line x1="90.21" y1="-32.83" x2="86.45" y2="-31.47"/><line x1="92.73" y1="-24.85" x2="85.97" y2="-23.03"/><line x1="94.54" y1="-16.67" x2="90.60" y2="-15.98"/><line x1="95.63" y1="-8.37" x2="91.65" y2="-8.02"/><line x1="96.00" y1="0.00" x2="89.00" y2="0.00"/><line x1="95.63" y1="8.37" x2="91.65" y2="8.02"/><line x1="94.54" y1="16.67" x2="90.60" y2="15.98"/><line x1="92.73" y1="24.85" x2="85.97" y2="23.03"/><line x1="90.21" y1="32.83" x2="86.45" y2="31.47"/><line x1="87.01" y1="40.57" x2="83.38" y2="38.88"/><line x1="83.14" y1="48.00" x2="77.08" y2="44.50"/><line x1="78.64" y1="55.06" x2="75.36" y2="52.77"/><line x1="73.54" y1="61.71" x2="70.48" y2="59.14"/><line x1="67.88" y1="67.88" x2="62.93" y2="62.93"/><line x1="61.71" y1="73.54" x2="59.14" y2="70.48"/><line x1="55.06" y1="78.64" x2="52.77" y2="75.36"/><line x1="48.00" y1="83.14" x2="44.50" y2="77.08"/><line x1="40.57" y1="87.01" x2="38.88" y2="83.38"/><line x1="32.83" y1="90.21" x2="31.47" y2="86.45"/><line x1="24.85" y1="92.73" x2="23.03" y2="85.97"/><line x1="16.67" y1="94.54" x2="15.98" y2="90.60"/><line x1="8.37" y1="95.63" x2="8.02" y2="91.65"/><line x1="0.00" y1="96.00" x2="0.00" y2="89.00"/><line x1="-8.37" y1="95.63" x2="-8.02" y2="91.65"/><line x1="-16.67" y1="94.54" x2="-15.98" y2="90.60"/><line x1="-24.85" y1="92.73" x2="-23.03" y2="85.97"/><line x1="-32.83" y1="90.21" x2="-31.47" y2="86.45"/><line x1="-40.57" y1="87.01" x2="-38.88" y2="83.38"/><line x1="-48.00" y1="83.14" x2="-44.50" y2="77.08"/><line x1="-55.06" y1="78.64" x2="-52.77" y2="75.36"/><line x1="-61.71" y1="73.54" x2="-59.14" y2="70.48"/><line x1="-67.88" y1="67.88" x2="-62.93" y2="62.93"/><line x1="-73.54" y1="61.71" x2="-70.48" y2="59.14"/><line x1="-78.64" y1="55.06" x2="-75.36" y2="52.77"/><line x1="-83.14" y1="48.00" x2="-77.08" y2="44.50"/><line x1="-87.01" y1="40.57" x2="-83.38" y2="38.88"/><line x1="-90.21" y1="32.83" x2="-86.45" y2="31.47"/><line x1="-92.73" y1="24.85" x2="-85.97" y2="23.03"/><line x1="-94.54" y1="16.67" x2="-90.60" y2="15.98"/><line x1="-95.63" y1="8.37" x2="-91.65" y2="8.02"/><line x1="-96.00" y1="0.00" x2="-89.00" y2="0.00"/><line x1="-95.63" y1="-8.37" x2="-91.65" y2="-8.02"/><line x1="-94.54" y1="-16.67" x2="-90.60" y2="-15.98"/><line x1="-92.73" y1="-24.85" x2="-85.97" y2="-23.03"/><line x1="-90.21" y1="-32.83" x2="-86.45" y2="-31.47"/><line x1="-87.01" y1="-40.57" x2="-83.38" y2="-38.88"/><line x1="-83.14" y1="-48.00" x2="-77.08" y2="-44.50"/><line x1="-78.64" y1="-55.06" x2="-75.36" y2="-52.77"/><line x1="-73.54" y1="-61.71" x2="-70.48" y2="-59.14"/><line x1="-67.88" y1="-67.88" x2="-62.93" y2="-62.93"/><line x1="-61.71" y1="-73.54" x2="-59.14" y2="-70.48"/><line x1="-55.06" y1="-78.64" x2="-52.77" y2="-75.36"/><line x1="-48.00" y1="-83.14" x2="-44.50" y2="-77.08"/><line x1="-40.57" y1="-87.01" x2="-38.88" y2="-83.38"/><line x1="-32.83" y1="-90.21" x2="-31.47" y2="-86.45"/><line x1="-24.85" y1="-92.73" x2="-23.03" y2="-85.97"/><line x1="-16.67" y1="-94.54" x2="-15.98" y2="-90.60"/><line x1="-8.37" y1="-95.63" x2="-8.02" y2="-91.65"/></g>
+          <text class="mc-ring"><textPath href="#mcText">SUBCULTURE ✦ GAME ✦ CONVENTION ✦ SUMMON THE PLAYERS ✦ SGC 2027 ✦ DAEGU EXCO ✦ </textPath></text>
+        </g>
+        <g class="mc-mid">
+          <path d="M0.00 -62.00 L53.69 31.00 L-53.69 31.00 Z"/><path d="M53.69 -31.00 L0.00 62.00 L-53.69 -31.00 Z"/>
+          <circle r="62" class="mc-dash"/>
+          <g class="mc-nodes"><circle cx="0.00" cy="-62.00" r="5.2"/><circle cx="53.69" cy="-31.00" r="5.2"/><circle cx="53.69" cy="31.00" r="5.2"/><circle cx="0.00" cy="62.00" r="5.2"/><circle cx="-53.69" cy="31.00" r="5.2"/><circle cx="-53.69" cy="-31.00" r="5.2"/></g>
+          <g class="mc-runes"><text x="35.50" y="-61.49">✦</text><text x="68.58" y="-18.38">◇</text><text x="61.49" y="35.50">✧</text><text x="18.38" y="68.58">◆</text><text x="-35.50" y="61.49">✦</text><text x="-68.58" y="18.38">◇</text><text x="-61.49" y="-35.50">✧</text><text x="-18.38" y="-68.58">◆</text></g>
+        </g>
+        <g class="mc-inner">
+          <circle r="38"/><circle r="34" class="mc-dash"/>
+          <path d="M0.00 -30.00 L4.97 -12.01 L21.21 -21.21 L12.01 -4.97 L30.00 0.00 L12.01 4.97 L21.21 21.21 L4.97 12.01 L0.00 30.00 L-4.97 12.01 L-21.21 21.21 L-12.01 4.97 L-30.00 0.00 L-12.01 -4.97 L-21.21 -21.21 L-4.97 -12.01 Z" class="mc-star"/>
+          <circle r="6"/>
+        </g>
+      </svg>
+    </div>
+    <!-- 화면 네 모서리 프레임 (카메라 뷰파인더 느낌) -->
+    <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+    <!-- 왼쪽 세로 문구 -->
+    <div class="side-text">SUBCULTURE GAME CONVENTION ── VOL.01 ── 2027.06.07 DAEGU</div>
+    <!-- 회전 스탬프 -->
+    <div class="stamp">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs><path id="stampPath" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
+        <circle cx="50" cy="50" r="47" class="st-ring"/>
+        <circle cx="50" cy="50" r="29" class="st-ring2"/>
+        <text><textPath href="#stampPath">SGC VOL.01 ✦ FIRST EVENT ✦ 2027 ✦ </textPath></text>
+      </svg>
+      <b>VOL.<br>01</b>
+    </div>
+    <i class="glass g2" data-depth="-1"></i>
+    <i class="glass g3" data-depth="0.7"></i>
+    <div id="stars"></div>
+  </div>
+
+  <!-- 배경을 돌아다니는 게임 마스코트 -->
+  <div class="mascot" id="m1"><img src="img/mascot_bubble.png" alt="마스코트"></div>
+  <div class="mascot" id="m2"><img src="img/mascot_soldier.png" alt="마스코트"></div>
+  <div class="mascot" id="m3"><img src="img/mascot_pixel.png" alt="마스코트"></div>
+
+  <!-- 포스터 본문 (노트북 기준 90rem x 56.25rem 안에서 배치) -->
+  <div class="frame">
+
+    <!-- 행사 로고 : 원본 픽셀 로고를 글자별 SVG 로 다시 그림 (클릭하면 글자가 통통 튐) -->
+    <header class="brand pop" data-d="0">
+      <h1 class="logo" id="logo" tabindex="0"><svg class="logo-svg" viewBox="-1 -1 28.4 22.6" role="img" aria-label="SGC"><defs><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f7bff"/><stop offset="1" stop-color="#4a2bff"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4dffa6"/><stop offset="1" stop-color="#00c98a"/></linearGradient><linearGradient id="lgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7ae3"/><stop offset="1" stop-color="#ff3fa8"/></linearGradient></defs><g class="lt lt-s"><g class="ex"><path d="M12 0 L2 0 L2 2 L0 2 L0 4 L2 4 L2 6 L8 6 L8 12 L4 12 L4 10 L0 10 L0 12 L2 12 L2 14 L10 14 L10 12 L12 12 L12 6 L10 6 L10 4 L4 4 L4 2 L12 2 Z" transform="translate(0.25 0.25)"/><path d="M12 0 L2 0 L2 2 L0 2 L0 4 L2 4 L2 6 L8 6 L8 12 L4 12 L4 10 L0 10 L0 12 L2 12 L2 14 L10 14 L10 12 L12 12 L12 6 L10 6 L10 4 L4 4 L4 2 L12 2 Z" transform="translate(0.5 0.5)"/><path d="M12 0 L2 0 L2 2 L0 2 L0 4 L2 4 L2 6 L8 6 L8 12 L4 12 L4 10 L0 10 L0 12 L2 12 L2 14 L10 14 L10 12 L12 12 L12 6 L10 6 L10 4 L4 4 L4 2 L12 2 Z" transform="translate(0.75 0.75)"/><path d="M12 0 L2 0 L2 2 L0 2 L0 4 L2 4 L2 6 L8 6 L8 12 L4 12 L4 10 L0 10 L0 12 L2 12 L2 14 L10 14 L10 12 L12 12 L12 6 L10 6 L10 4 L4 4 L4 2 L12 2 Z" transform="translate(1 1)"/></g><path class="ol" d="M12 0 L2 0 L2 2 L0 2 L0 4 L2 4 L2 6 L8 6 L8 12 L4 12 L4 10 L0 10 L0 12 L2 12 L2 14 L10 14 L10 12 L12 12 L12 6 L10 6 L10 4 L4 4 L4 2 L12 2 Z"/><path class="fc" d="M12 0 L2 0 L2 2 L0 2 L0 4 L2 4 L2 6 L8 6 L8 12 L4 12 L4 10 L0 10 L0 12 L2 12 L2 14 L10 14 L10 12 L12 12 L12 6 L10 6 L10 4 L4 4 L4 2 L12 2 Z" fill="url(#lgS)"/><rect class="sh" x="2.6" y="0.3" width=".9" height=".9"/><rect class="sh" x="3.75" y="0.5" width=".45" height=".45"/></g><g class="lt lt-c"><g class="ex"><path d="M16 0 L16 2 L14 2 L14 12 L16 12 L16 14 L24 14 L24 12 L26 12 L26 10 L22 10 L22 12 L18 12 L18 2 L22 2 L22 4 L26 4 L26 2 L24 2 L24 0 Z" transform="translate(0.25 0.25)"/><path d="M16 0 L16 2 L14 2 L14 12 L16 12 L16 14 L24 14 L24 12 L26 12 L26 10 L22 10 L22 12 L18 12 L18 2 L22 2 L22 4 L26 4 L26 2 L24 2 L24 0 Z" transform="translate(0.5 0.5)"/><path d="M16 0 L16 2 L14 2 L14 12 L16 12 L16 14 L24 14 L24 12 L26 12 L26 10 L22 10 L22 12 L18 12 L18 2 L22 2 L22 4 L26 4 L26 2 L24 2 L24 0 Z" transform="translate(0.75 0.75)"/><path d="M16 0 L16 2 L14 2 L14 12 L16 12 L16 14 L24 14 L24 12 L26 12 L26 10 L22 10 L22 12 L18 12 L18 2 L22 2 L22 4 L26 4 L26 2 L24 2 L24 0 Z" transform="translate(1 1)"/></g><path class="ol" d="M16 0 L16 2 L14 2 L14 12 L16 12 L16 14 L24 14 L24 12 L26 12 L26 10 L22 10 L22 12 L18 12 L18 2 L22 2 L22 4 L26 4 L26 2 L24 2 L24 0 Z"/><path class="fc" d="M16 0 L16 2 L14 2 L14 12 L16 12 L16 14 L24 14 L24 12 L26 12 L26 10 L22 10 L22 12 L18 12 L18 2 L22 2 L22 4 L26 4 L26 2 L24 2 L24 0 Z" fill="url(#lgC)"/><rect class="sh" x="16.6" y="0.3" width=".9" height=".9"/><rect class="sh" x="17.75" y="0.5" width=".45" height=".45"/></g><g class="lt lt-g"><g class="ex"><path d="M9 8.25 L7 8.25 L7 18.25 L9 18.25 L9 20.25 L17 20.25 L17 18.25 L19 18.25 L19 12.25 L19 10.25 L13 10.25 L13 12.25 L15 12.25 L15 18.25 L11 18.25 L11 8.25 L19 8.25 L19 6.25 L9 6.25 Z" transform="translate(0.25 0.25)"/><path d="M9 8.25 L7 8.25 L7 18.25 L9 18.25 L9 20.25 L17 20.25 L17 18.25 L19 18.25 L19 12.25 L19 10.25 L13 10.25 L13 12.25 L15 12.25 L15 18.25 L11 18.25 L11 8.25 L19 8.25 L19 6.25 L9 6.25 Z" transform="translate(0.5 0.5)"/><path d="M9 8.25 L7 8.25 L7 18.25 L9 18.25 L9 20.25 L17 20.25 L17 18.25 L19 18.25 L19 12.25 L19 10.25 L13 10.25 L13 12.25 L15 12.25 L15 18.25 L11 18.25 L11 8.25 L19 8.25 L19 6.25 L9 6.25 Z" transform="translate(0.75 0.75)"/><path d="M9 8.25 L7 8.25 L7 18.25 L9 18.25 L9 20.25 L17 20.25 L17 18.25 L19 18.25 L19 12.25 L19 10.25 L13 10.25 L13 12.25 L15 12.25 L15 18.25 L11 18.25 L11 8.25 L19 8.25 L19 6.25 L9 6.25 Z" transform="translate(1 1)"/></g><path class="ol" d="M9 8.25 L7 8.25 L7 18.25 L9 18.25 L9 20.25 L17 20.25 L17 18.25 L19 18.25 L19 12.25 L19 10.25 L13 10.25 L13 12.25 L15 12.25 L15 18.25 L11 18.25 L11 8.25 L19 8.25 L19 6.25 L9 6.25 Z"/><path class="fc" d="M9 8.25 L7 8.25 L7 18.25 L9 18.25 L9 20.25 L17 20.25 L17 18.25 L19 18.25 L19 12.25 L19 10.25 L13 10.25 L13 12.25 L15 12.25 L15 18.25 L11 18.25 L11 8.25 L19 8.25 L19 6.25 L9 6.25 Z" fill="url(#lgG)"/><rect class="sh" x="9.6" y="6.55" width=".9" height=".9"/><rect class="sh" x="10.75" y="6.75" width=".45" height=".45"/></g></svg></h1>
+      <p class="logo-sub">Subculture Game Convention</p>
+      <p class="logo-year">SGC 2027</p>
+      <!-- 게임 HUD 느낌의 D-DAY 바 -->
+      <div class="hud">
+        <span class="hud-lv">NEXT EVENT</span>
+        <span class="hud-bar"><i id="hudFill"></i></span>
+        <b class="hud-d" id="dday">D-000</b>
+      </div>
+    </header>
+
+    <!-- QR (클릭 시 고양이 귀/발) -->
+    <div class="qr pop" id="qr" data-d="2" role="button" tabindex="0" aria-label="QR 코드">
+      <img class="ear ear-l" src="img/ear_l.png" alt="">
+      <img class="ear ear-r" src="img/ear_r.png" alt="">
+      <img class="paw paw-hi" src="img/paw_hi.png" alt="">
+      <img class="paw paw-bye" src="img/paw_bye.png" alt="">
+      <div class="qr-img"><img src="img/qr.png" alt="SGC 영상 QR 코드"></div>
+      <span class="qr-label" id="qrLabel">CLICK ME!!</span>
+    </div>
+
+    <!-- 소개 문구 + 날짜 -->
+    <div class="copy pop" data-d="3">
+      <p><span class="mark">서브컬처 × 게임</span></p>
+      <p>종합 컨벤션</p>
+    </div>
+    <div class="date pop" data-d="4">
+      <span class="d-num">2027.06.07</span>
+      <span class="d-dow">MON</span>
+    </div>
+    <ul class="info pop" data-d="4">
+      <li><b>OPEN</b> 10:00 – 19:00</li>
+      <li>전체 관람가</li>
+      <li>사전 예매 진행 중</li>
+      <li class="info-more"><button type="button" id="openGuide">행사 안내 ▶</button><span class="new-badge">NEW!</span></li>
+    </ul>
+
+    <!-- 캐릭터 (마우스 호버 → 춤) -->
+    <div class="chars pop" id="chars" data-d="5">
+      <i class="burst"></i>   <!-- 만화 집중선 -->
+      <div class="chars-glow"></div>
+      <!-- 호버 전: 댄스 첫 장면 정지 이미지 / 호버 시: 같은 포즈에서 춤 시작 (배경을 지운 투명 애니메이션 WebP) -->
+      <img class="chars-img" src="img/dance_trio_still.webp" alt="세 캐릭터">
+      <div class="troupe"><img id="trioAnim" data-src="img/dance_trio.webp" alt="세 캐릭터 댄스"><canvas id="trioCanvas" width="1357" height="670" data-video="img/dance_trio_alpha.mp4"></canvas></div>
+      <span class="troupe-credit">Dance animation : RataTaka</span>
+      <div class="notes" id="notes"></div>
+      <span class="chars-tip">HOVER ♪</span>
+    </div>
+
+    <!-- 캐릭터 호버 시 뜨는 음악 플레이어 (유튜브 공식 임베드, 주소는 main.js 의 YT_ID) -->
+    <button type="button" class="mute-btn" id="muteBtn" aria-pressed="false" aria-label="소리 끄기"><span class="mb-ico">🔊</span><span class="mb-txt">SOUND</span></button>
+
+    <div class="np" id="np" aria-hidden="true">
+      <div class="np-head"><span class="np-dot"></span>NOW PLAYING<span class="np-title">♪ Doodle</span><span class="np-muted">MUTED</span></div>
+      <div class="np-screen">
+        <iframe id="bgmFrame" title="BGM 플레이어" tabindex="-1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <p class="np-fallback">유튜브 재생 불가<br><small>웹 서버(예: Live Server)로 열어 주세요</small></p>
+      </div>
+      <div class="np-eq" id="npEq"></div>
+    </div>
+
+    <!-- 가챠 룰렛 : 원판(#wheel)과 별 전구(#rim)는 main.js 가 그립니다 -->
+    <div class="roulette pop" id="roulette" data-d="6">
+      <i class="r-halo"></i>
+      <div class="r-rim" id="rim"></div>
+      <div class="wheel" id="wheel"></div>
+      <div class="r-gloss"></div>
+      <div class="pointer" id="pointer">
+        <svg viewBox="0 0 40 54" aria-hidden="true">
+          <path d="M13 24 L20 52 L27 24 Z" fill="#ff4f9a" stroke="#2b2250" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M20.0 2.0 L24.0 11.5 L34.3 12.4 L26.5 19.1 L28.8 29.1 L20.0 23.8 L11.2 29.1 L13.5 19.1 L5.7 12.4 L16.0 11.5 Z" fill="#ffd84a" stroke="#2b2250" stroke-width="2.8" stroke-linejoin="round"/>
+          <circle cx="17" cy="12.5" r="2" fill="#fff"/>
+        </svg>
+      </div>
+      <span class="r-badge">PICK UP!</span>
+      <button type="button" class="hub" id="hub" aria-label="룰렛 돌리기"><img src="img/logo.png" alt=""><span>GACHA</span></button>
+      <i class="res-rays" id="resRays"></i>
+      <div class="result" id="result">
+        <span class="res-rank" id="resultRank">SSR</span>
+        <span class="res-stars" id="resultStars">★★★</span>
+        <b id="resultText"></b>
+        <em>GET!</em>
+      </div>
+      <p class="r-hint" id="rHint">CLICK TO PULL!</p>
+    </div>
+
+    <!-- 장소 -->
+    <div class="venue pop" data-d="7">
+      <b>DAEGU EXCO</b>
+      <span>대구 엑스코</span>
+    </div>
+
+    <!-- 스폰서 -->
+    <footer class="sponsors pop" data-d="8">
+      <span class="sp-label">공식 스폰서</span>
+      <!-- data-logo 경로에 로고 파일을 넣으면 글자 대신 이미지가 자동으로 표시됩니다 -->
+      <span class="sp-logo" tabindex="0" data-key="hoyoverse" data-art="img/game_hoyoverse.jpg"><img src="img/sponsor_hoyoverse.png" alt="HoYoverse"></span>
+      <span class="sp-logo" tabindex="0" data-key="kurogames" data-art="img/game_kurogames.jpg" data-logo="img/sponsor_kurogames.png">KURO GAMES</span>
+      <span class="sp-logo" tabindex="0" data-key="epicgames" data-art="img/game_epicgames.jpg" data-logo="img/sponsor_epicgames.png">EPIC GAMES</span>
+      <span class="sp-logo" tabindex="0" data-key="shiftup" data-art="img/game_shiftup.jpg" data-logo="img/sponsor_shiftup.png">SHIFT UP</span>
+      <span class="sp-logo" tabindex="0" data-key="steam" data-art="img/game_steam.jpg" data-logo="img/sponsor_steam.png">STEAM</span>
+      <span class="sp-logo" tabindex="0" data-key="capcom" data-art="img/game_capcom.jpg" data-logo="img/sponsor_capcom.png">CAPCOM</span>
+    </footer>
+
+    <!-- 행사 소개 (맨 아래) -->
+    <div class="desc pop" data-d="9">
+      <p>게임·애니메이션·버추얼까지, 서브컬처 팬과 개발사가 한자리에 모이는 하루<span class="host">주최 SGC 조직위원회</span></p>
+    </div>
+  </div>
+
+  <!-- 스폰서 로고에 마우스를 올리면 나오는 카드 (내용은 main.js 의 SPONSORS) -->
+  <div class="spcard" id="spCard" aria-hidden="true">
+    <div class="spc-art" id="spcArt"></div>
+    <div class="spc-body">
+      <small>OFFICIAL SPONSOR</small>
+      <b id="spcName"></b>
+      <p id="spcDesc"></p>
+      <ul id="spcGames"></ul>
+    </div>
+  </div>
+
+  <!-- 행사 안내 팝업 -->
+  <div class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="guide-dim" data-close></div>
+    <div class="guide-win" tabindex="-1">
+      <div class="guide-bar">
+        <span class="gb-dots"><i></i><i></i><i></i></span>
+        <b id="guideTitle">SGC 2027 GUIDE</b>
+        <button type="button" class="guide-x" data-close aria-label="닫기">✕</button>
+      </div>
+      <div class="guide-tabs" role="tablist">
+        <button type="button" class="on" data-tab="about" role="tab">행사 소개</button>
+        <button type="button" data-tab="program" role="tab">프로그램</button>
+        <button type="button" data-tab="venue" role="tab">오시는 길</button>
+        <button type="button" data-tab="ticket" role="tab">티켓</button>
+      </div>
+      <div class="guide-body">
+
+        <section class="gp on" data-tab="about">
+          <h2><span class="mark">서브컬처를 사랑하는 모두의 축제</span></h2>
+          <p>SGC(Subculture Game Convention)는 애니메이션풍 게임과 버추얼, 인디게임까지 서브컬처 게임을 한자리에 모은 종합 컨벤션입니다.
+             개발사 신작 시연부터 코스프레 무대, 성우 토크쇼, 콜라보 카페까지 하루 종일 즐길 거리가 가득합니다.</p>
+          <ul class="feat">
+            <li><i>🎮</i><b>신작 시연</b><span>출시 전 게임을 먼저 플레이</span></li>
+            <li><i>🎤</i><b>성우 토크쇼</b><span>인기 캐릭터 성우와 만남</span></li>
+            <li><i>✨</i><b>코스프레 무대</b><span>코스어 퍼레이드 &amp; 포토존</span></li>
+            <li><i>☕</i><b>콜라보 카페</b><span>한정 메뉴와 특전 굿즈</span></li>
+            <li><i>🕹️</i><b>인디게임 존</b><span>국내 인디 개발자 쇼케이스</span></li>
+            <li><i>🎁</i><b>경품 추첨</b><span>스탬프 투어 완주 시 응모</span></li>
+          </ul>
+        </section>
+
+        <section class="gp" data-tab="program">
+          <h2>2027.06.07 (MON) 타임테이블</h2>
+          <ol class="tt">
+            <li><time>10:00</time><b>개막 &amp; 오프닝 쇼</b><span>메인 스테이지</span></li>
+            <li><time>11:00</time><b>신작 시연존 오픈</b><span>Hall A</span></li>
+            <li><time>12:30</time><b>코스프레 퍼레이드</b><span>메인 스테이지</span></li>
+            <li><time>14:00</time><b>성우 토크쇼</b><span>컨퍼런스룸</span></li>
+            <li><time>15:30</time><b>인디게임 쇼케이스</b><span>Hall B</span></li>
+            <li><time>17:00</time><b>스탬프 투어 경품 추첨</b><span>메인 스테이지</span></li>
+            <li><time>18:30</time><b>엔딩 공연</b><span>메인 스테이지</span></li>
+          </ol>
+        </section>
+
+        <section class="gp" data-tab="venue">
+          <h2>대구 엑스코 (EXCO)</h2>
+          <dl class="vn">
+            <dt>주소</dt><dd>대구광역시 북구 엑스코로 10</dd>
+            <dt>일시</dt><dd>2027년 6월 7일 (월) 10:00 – 19:00</dd>
+            <dt>교통</dt><dd>대중교통·주차 안내는 <a href="https://www.exco.co.kr" target="_blank" rel="noopener">EXCO 공식 홈페이지</a>에서 확인해 주세요.</dd>
+          </dl>
+          <p class="tip">💡 행사 당일 혼잡이 예상되니 대중교통 이용을 권장합니다.</p>
+        </section>
+
+        <section class="gp" data-tab="ticket">
+          <h2>티켓 안내</h2>
+          <div class="tk">
+            <div class="tk-card r"><em>R</em><b>일반 입장권</b><strong>15,000원</strong><span>당일 자유 입장</span></div>
+            <div class="tk-card sr"><em>SR</em><b>얼리버드</b><strong>12,000원</strong><span>사전 예매 한정 · 입장 특전 스티커</span></div>
+            <div class="tk-card ssr"><em>SSR</em><b>VIP 패키지</b><strong>45,000원</strong><span>우선 입장 · 한정 굿즈 · 토크쇼 좌석</span></div>
+          </div>
+        </section>
+
+      </div>
+      <div class="guide-foot">▶ PRESS ESC TO CLOSE</div>
+    </div>
+  </div>
+</main>
+
+<script src="js/jquery-3.7.1.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
