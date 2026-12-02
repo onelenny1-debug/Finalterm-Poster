@@ -12,7 +12,7 @@
   --f-body: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
   --f-pixel: 'Press Start 2P', 'Courier New', monospace;
 }
-html { font-size: min(1.1111vw, 1.7778vh); }
+html { font-size: min(1vw, 1.7778vh); }   /* 무대(100rem × 56.25rem, 16:9)가 화면에 딱 맞게 들어가는 크기 */
 html, body { height: 100%; overflow: hidden; background: #000; font-family: var(--f-body); color: var(--navy); }
 button { color: inherit; }
 img { user-select: none; -webkit-user-drag: none; }
@@ -208,11 +208,12 @@ img { user-select: none; -webkit-user-drag: none; }
 @keyframes mBob { 0%, 100% { translate: 0 0; rotate: -4deg; } 50% { translate: 0 -1.2rem; rotate: 4deg; } }
 
 /* =====================================================
-   3. 본문 (화면 전체를 쓰고, 요소를 네 모서리에 붙여 배치)
-      - 기준 화면 1440x900 에서 1rem = 16px
-      - 화면 비율이 달라도 빈 띠 없이 위/아래/좌/우로 퍼집니다
+   3. 본문 : 16:9 고정 무대 (100rem × 56.25rem)
+      - 1rem 이 화면 크기에 맞춰 커지거나 작아지므로, 무대는 항상 화면 안에 꽉 차게 들어감
+      - 노트북 / 모니터 비율이 달라도 글자·캐릭터·룰렛의 배치와 간격이 똑같이 보임
+      - 남는 가장자리는 배경(격자·구름·장식)이 채움
    ===================================================== */
-.frame { position: absolute; inset: 0; }
+.frame { position: absolute; left: 50%; top: 50%; width: 100rem; height: 56.25rem; translate: -50% -50%; }
 .frame > * { position: absolute; }
 
 /* 등장 애니메이션 */
