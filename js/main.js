@@ -792,7 +792,7 @@ $(function () {
   /* 글씨·캐릭터·룰렛 등 화면 요소의 실제 위치를 매번 재서,
      그 위를 지나가지 않는 빈 공간 사이로만 직선 이동합니다.
      (호버 때 뜨는 NOW PLAYING 카드 자리도 미리 비워 둠, 창 크기가 바뀌면 바로 다시 길을 찾음) */
-  var BLOCKERS = '.brand, .copy, .date, .info, .chars, .chars-tip, #muteBtn, #roulette, #rHint, #qr, #qrLabel, #np, .sponsors, .venue, .desc';
+  var BLOCKERS = '.brand, .copy, .lead, .date, .info, .chars, .chars-tip, #muteBtn, #roulette, #rHint, #qr, #qrLabel, #np, .sponsors, .venue, .desc';
   function remPx() { return parseFloat($('html').css('font-size')); }
   function rectOf(el) {
     if (el.id === 'np') {                              // 숨어 있을 땐 작게 줄어 있으므로, 펼쳐졌을 때 크기로 계산
