@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Unbounded:wght@500;700;900&family=Noto+Sans+KR:wght@500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/reset.css?v=20261202d">
-<link rel="stylesheet" href="css/style.css?v=20261202d">
+<link rel="stylesheet" href="css/reset.css?v=20261202i">
+<link rel="stylesheet" href="css/style.css?v=20261202i">
 </head>
 <body>
 
@@ -158,7 +158,8 @@
 
     <!-- 캐릭터 (마우스 호버 → 춤) -->
     <div class="chars pop" id="chars" data-d="5">
-      <i class="burst"></i>   <!-- 만화 집중선 -->
+      <!-- 춤출 때 무대 연출 : 위에서 내려오는 조명 3개 + 발밑에 고이는 빛 -->
+      <i class="spot spot-l"></i><i class="spot spot-r"></i><i class="spot spot-c"></i><i class="light-pool"></i>
       <div class="chars-glow"></div>
       <!-- 호버 전: 댄스 첫 장면 정지 이미지 / 호버 시: 같은 포즈에서 춤 시작 (배경을 지운 투명 애니메이션 WebP) -->
       <img class="chars-img" src="img/dance_trio_still.webp" alt="세 캐릭터">
@@ -314,7 +315,13 @@
   </div>
 </main>
 
+<!-- 귀여운 커서 : 마우스 끝(분홍 점)에 인형 키링이 매달려 흔들림 -->
+<div class="cute-cursor" id="cursor" aria-hidden="true">
+  <i class="cur-dot"></i>
+  <div class="cur-swing"><div class="cur-yaw"><img class="cur-plush" src="img/plush_cursor.png" alt=""></div></div>
+</div>
+
 <script src="js/jquery-3.7.1.min.js"></script>
-<script src="js/main.js?v=20261202d"></script>
+<script src="js/main.js?v=20261202i"></script>
 </body>
 </html>

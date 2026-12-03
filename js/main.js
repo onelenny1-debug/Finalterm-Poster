@@ -227,6 +227,7 @@ $(function () {
      ===================================================== */
   function showPoster() {
     $('#poster').css('visibility', 'visible');
+    $('body').addClass('cc-on');                                        // 귀여운 커서 켜기
     $('.pop').each(function () {
       var $e = $(this), d = parseInt($e.data('d'), 10) || 0;
       setTimeout(function () { $e.addClass('shown'); }, 250 + d * 160);
@@ -482,13 +483,15 @@ $(function () {
   $('#muteBtn').on('click', function () { setMuted(!muted); });
   setMuted(muted);
 
-  var noteTimer = null, NOTES = ['♪', '♫', '♬', '♩'], NCOL = ['#ff4f9a', '#27b5f0', '#e8a900', '#8a63c2'];
+  var noteTimer = null, SHAPE = ['star', 'star', 'heart', 'dia', 'dot'], SCOL2 = ['#ff4f9a', '#7a5cff', '#ffffff', '#ff9fcb', '#b9a4ff'];   // 춤출 때 떠오르는 반짝이 모양·색
   function spawnNote() {
-    var $n = $('<span class="note"></span>').text(NOTES[Math.floor(Math.random() * 4)])
-      .css({ left: (8 + Math.random() * 84) + '%', top: (10 + Math.random() * 40) + '%', color: NCOL[Math.floor(Math.random() * 4)], opacity: 0 })
+    var size = (0.7 + Math.random() * 0.8).toFixed(2) + 'rem';
+    var $n = $('<i class="note ' + SHAPE[Math.floor(Math.random() * SHAPE.length)] + '"></i>')
+      .css({ left: (8 + Math.random() * 84) + '%', top: (20 + Math.random() * 45) + '%', width: size, height: size,
+             background: SCOL2[Math.floor(Math.random() * SCOL2.length)], animationDelay: (-Math.random()).toFixed(2) + 's', opacity: 0 })
       .appendTo('#notes');
     var drift = (Math.random() - 0.5) * 60;
-    $n.animate({ opacity: 1 }, 150).animate({ top: '-30%', marginLeft: drift, opacity: 0 }, 1400, 'swing', function () { $n.remove(); });
+    $n.animate({ opacity: 1 }, 200).animate({ top: '-30%', marginLeft: drift, opacity: 0 }, 1400, 'swing', function () { $n.remove(); });
   }
   /* ---- 3인 댄스 ----
      - 페이지가 열릴 때 춤 파일을 미리 불러와 첫 프레임까지 준비(decode)해 둠
@@ -767,7 +770,7 @@ $(function () {
   var $guide = $('#guide'), lastFocus = null;
   function openGuide() { lastFocus = document.activeElement; $guide.addClass('open'); setTimeout(function () { $guide.find('.guide-win').trigger('focus'); }, 50); logoSound(); }
   function closeGuide() { $guide.removeClass('open'); if (lastFocus) $(lastFocus).trigger('focus'); }
-  $('#openGuide').on('click', openGuide);
+  $('.info-more').on('click', openGuide);   // 버튼을 감싼 칸 전체에 연결 (3D 로 뒤집힌 카드 위에서도 확실히 눌리게)
   $guide.on('click', '[data-close]', closeGuide);
   $guide.on('click', '.guide-tabs button', function () {
     var t = $(this).data('tab');
@@ -898,7 +901,7 @@ $(function () {
   });
 
   /* =====================================================
-     7) 마우스 패럴랙스 + 3D 기울기 (14주차 perspective)
+     7) 마우스 패럴랙스 (배경 도형)
      ===================================================== */
   $(document).on('mousemove', function (e) {
     var dx = e.clientX / window.innerWidth - 0.5, dy = e.clientY / window.innerHeight - 0.5;
@@ -906,11 +909,8 @@ $(function () {
       var d = parseFloat($(this).data('depth')) * 40;
       $(this).css('translate', (dx * d) + 'px ' + (dy * d) + 'px');
     });
-    // 3D : 마우스 위치에 따라 무대 전체를 살짝 기울임 (rotateX = 위아래, rotateY = 좌우, 최대 ±4도)
-    //      요소마다 translateZ 깊이가 달라서 가까운 것(캐릭터)은 많이, 먼 것(배경)은 적게 움직여 보임
-    $('.frame').css('transform', 'rotateX(' + (-dy * 6).toFixed(2) + 'deg) rotateY(' + (dx * 8).toFixed(2) + 'deg)');
   });
-  $(document).on('mouseleave', function () { $('.frame').css('transform', 'rotateX(0deg) rotateY(0deg)'); });
+
 
   /* =====================================================
      8) 클릭 효과 + 효과음
@@ -918,12 +918,12 @@ $(function () {
         - 스폰서 로고에 올리면 "톡", 입장권이 뒤집힐 때 "휙"
      ===================================================== */
   var FX_BITS = ['✦', '★', '♥', '✧', '◆'], FX_COL = ['#ff4f9a', '#7a5cff', '#ff8cc0', '#9db8ff', '#ffc928'];
-  var NOTES = [1046.5, 1174.7, 1318.5, 1568, 1760];                      // 도 레 미 솔 라 (높은 음)
+  var CHIME_HZ = [1046.5, 1174.7, 1318.5, 1568, 1760];                   // 도 레 미 솔 라 (높은 음)
   function sparkleSound() {
     if (muted) return;
     try {
       AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-      var t = AC.currentTime, f = NOTES[Math.floor(Math.random() * NOTES.length)];
+      var t = AC.currentTime, f = CHIME_HZ[Math.floor(Math.random() * CHIME_HZ.length)];
       $.each([f, f * 1.5], function (i, fr) {
         var o = AC.createOscillator(), g = AC.createGain(), s0 = t + i * 0.05;
         o.type = 'sine'; o.frequency.setValueAtTime(fr, s0);
@@ -972,6 +972,90 @@ $(function () {
     sparkleSound();
   });
   $('.sp-logo').on('mouseenter', softTick);
-  $('.ticket-wrap').on('mouseenter mouseleave', whoosh);
+
+  /* =====================================================
+     9) 귀여운 커서 : 인형 키링이 마우스에 매달려 흔들림 (진자 운동)
+        마우스가 옆으로 빨리 움직이면 반대쪽으로 휘청 → 천천히 제자리로
+     ===================================================== */
+  var $cur = $('#cursor'), $swing = $cur.find('.cur-swing'), $yaw = $cur.find('.cur-yaw');
+  var cx = -100, cy = -100, lastX = -100, ang = 0, vel = 0, yaw = 0;
+  // 빙글 감지 : 최근 마우스 위치들의 가운데를 원의 중심으로 보고, 마우스가 그 둘레를 돌고 있으면
+  //            인형이 원 바깥쪽으로 쏠려서 고리를 중심으로 함께 빙글빙글 돈다 (원심력)
+  var trail = [], whirling = false, whirlStop = 0;
+  function whirlInfo() {
+    if (trail.length < 8) return null;
+    var mx = 0, my = 0, i;
+    for (i = 0; i < trail.length; i++) { mx += trail[i].x; my += trail[i].y; }
+    mx /= trail.length; my /= trail.length;
+    var turn = 0, r = 0, prev = null;
+    for (i = 0; i < trail.length; i++) {                                // 중심을 기준으로 몇 도를 돌았는지
+      var a = Math.atan2(trail[i].y - my, trail[i].x - mx);
+      r += Math.hypot(trail[i].x - mx, trail[i].y - my);
+      if (prev !== null) { var d = a - prev; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; turn += d; }
+      prev = a;
+    }
+    return { mx: mx, my: my, turn: turn, r: r / trail.length };
+  }
+  function checkWhirl(x, y) {
+    var now = Date.now();
+    trail.push({ x: x, y: y, t: now });
+    while (trail.length && now - trail[0].t > 900) trail.shift();        // 최근 0.9초만
+    var w = whirlInfo();
+    if (w && Math.abs(w.turn) > Math.PI * (whirling ? 0.35 : 0.75) && w.r > 16) {   // 원을 그리는 중 (한 번 시작하면 조금만 돌아도 계속 유지)
+      if (!whirling) { whirling = true; sparkleSound(); }
+      whirlStop = now + 350;
+      // 인형이 가리킬 방향 = 원의 중심에서 커서 쪽 (바깥)
+      var target = Math.atan2(-(x - w.mx), (y - w.my));                // 0 = 아래, + = 시계 방향
+      while (target - ang > Math.PI) target -= 2 * Math.PI;             // 지금 각도에서 가까운 쪽으로 이어 붙여서 한 바퀴씩 계속 돌게
+      while (target - ang < -Math.PI) target += 2 * Math.PI;
+      whirlTarget = target;
+    }
+  }
+  var whirlTarget = 0;
+  $(document).on('mousemove.cc', function (e) {
+    cx = e.clientX; cy = e.clientY;
+    checkWhirl(cx, cy);
+    $cur.removeClass('out');
+    var hot = $(e.target).closest('button, [role="button"], .sp-logo, .chars, .ticket-wrap, .logo, .hub, .qr, .mute-btn, [data-close], .guide-tabs button').length > 0;
+    $cur.toggleClass('hot', hot);
+  });
+  $(document).on('mouseleave.cc', function () { $cur.addClass('out'); });
+  $(document).on('mousedown.cc', function () {
+    $cur.removeClass('press'); void $cur[0].offsetWidth; $cur.addClass('press');
+  });
+  (function swingLoop() {
+    var vx = cx - lastX; lastX = cx;
+    if (Math.abs(vx) > 200) vx = 0;                         // 처음 들어올 때 큰 점프는 무시
+    if (whirling && Date.now() < whirlStop) {
+      // 빙글 중 : 원 바깥쪽 방향을 따라 한 바퀴(아래 → 왼쪽 → 위 → 오른쪽)씩 계속 돌아감
+      var step = (whirlTarget - ang) * 0.35;
+      vel = step; ang += step;
+    } else {
+      if (whirling) {                                       // 빙글 끝 : 각도를 -180~180 도로 정리하고 중력으로 떨어지게
+        whirling = false;
+        ang = Math.atan2(Math.sin(ang), Math.cos(ang));
+      }
+      vel += -vx * 0.0035;                                   // 마우스가 움직인 반대 방향으로 휘청
+      vel += -Math.sin(ang) * 0.045;                         // 중력 : 아래로 돌아오려는 힘
+      vel *= 0.9;                                            // 공기 저항
+      ang += vel;
+      if (Math.abs(ang) < Math.PI * .5) ang = Math.max(-1.1, Math.min(1.1, ang));   // 평소엔 너무 많이 휘지 않게
+    }
+    $cur.css('transform', 'translate(' + cx + 'px,' + cy + 'px)');
+    $swing.css('transform', 'rotate(' + ang.toFixed(3) + 'rad)');
+    yaw += (Math.max(-40, Math.min(40, vx * 3)) - yaw) * 0.12;          // 3D : 움직이는 쪽으로 고개 돌리기
+    $yaw.css('transform', 'rotateY(' + yaw.toFixed(1) + 'deg)');
+    requestAnimationFrame(swingLoop);
+  })();
+  // 캐릭터가 춤추는 동안 인형도 같이 들썩
+  $('#chars').on('mouseenter', function () { $cur.addClass('party'); }).on('mouseleave', function () { $cur.removeClass('party'); });
+  var flipT = null;
+  function setFlip(on) {
+    var $t = $('#ticket');
+    if ($t.hasClass('flip') === on) return;
+    $t.toggleClass('flip', on); whoosh();
+  }
+  $('.ticket-wrap').on('mouseenter', function () { clearTimeout(flipT); flipT = setTimeout(function () { setFlip(true); }, 120); })
+                   .on('mouseleave', function () { clearTimeout(flipT); flipT = setTimeout(function () { setFlip(false); }, 300); });
 
 });
