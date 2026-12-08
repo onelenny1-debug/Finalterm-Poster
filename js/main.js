@@ -41,6 +41,17 @@ $(function () {
   var FADE_IN_MS = 1200, FADE_OUT_MS = 800;   // 호버 BGM 페이드 인/아웃 시간
 
   var AC = null;
+  /* 맥 사파리는 효과음 장치(AudioContext)가 클릭·키 입력 순간에 직접 깨워져야 소리를 냄
+     → 클릭하거나 키를 누를 때마다 잠들어 있으면 다시 깨움 (프로젝터 연결로 소리 출력이 바뀐 경우도 여기서 복구) */
+  function unlockAudio() {
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      if (AC.state !== 'running' && AC.resume) AC.resume();
+    } catch (e) {}
+  }
+  $.each(['pointerdown', 'mousedown', 'touchend', 'keydown', 'click'], function (i, ev) {
+    document.addEventListener(ev, unlockAudio, true);
+  });
   var muted = false;
   try { muted = localStorage.getItem('sgc-muted') === '1'; } catch (e) {}
 
