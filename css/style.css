@@ -381,6 +381,8 @@ img { user-select: none; -webkit-user-drag: none; }
 .troupe canvas { position: absolute; left: -4.8504%; top: -5.3571%; width: 109.7009%; height: 119.6429%; display: none; pointer-events: none; }
 .chars.vid .troupe img { display: none; }
 .chars.vid .troupe canvas { display: block; }
+/* 원본 영상 위쪽이 잘려 있어서 왼쪽 캐릭터 토끼 귀 끝이 일자로 끊겨 보임 → 그 부분만 위로 갈수록 부드럽게 사라지게 */
+.chars-img, .troupe img, .troupe canvas { -webkit-mask-image: linear-gradient(to bottom, transparent 4.4%, #000 8.8%); mask-image: linear-gradient(to bottom, transparent 4.4%, #000 8.8%); }
 .trio-video { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; opacity: .01; pointer-events: none; }
 .troupe-credit { position: absolute; left: 50%; bottom: .2rem; translate: -50% 0; z-index: 3; font-size: .78rem; font-weight: 700; letter-spacing: .04rem; color: var(--navy); opacity: .5; white-space: nowrap; pointer-events: none; }   /* 애니메이션 바로 아래 출처 (반투명) */
 .chars.trio-on .troupe { opacity: 1; }
