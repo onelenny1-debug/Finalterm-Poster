@@ -305,10 +305,12 @@ img { user-select: none; -webkit-user-drag: none; }
 .venue b { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 1.45rem; line-height: 1; background: linear-gradient(90deg, #5b3bd6, #e0489a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .venue span { font-size: .95rem; font-weight: 700; color: rgba(35, 26, 69, .75); }
 /* 오른쪽 절취선 + 분홍 꼬리표 */
-.tk-stub { position: relative; width: 6.4rem; border-radius: 0 1.2rem 1.2rem 0; background: linear-gradient(160deg, #ff6fae, var(--pink)); display: flex; align-items: center; justify-content: center; }
-.tk-stub::before { content: ''; position: absolute; left: -.1rem; top: .8rem; bottom: .8rem; border-left: .22rem dashed rgba(255, 255, 255, .85); }
-/* 사파리는 뒤집힌 앞면의 안쪽 요소(절취선 점선 등)를 따로 그려서 뒷면 위로 비침 → 안쪽 요소에도 뒷면 숨기기를 직접 걸어 둠 */
-.tk-main, .tk-stub, .tk-stub::before, .tk-stub span { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.tk-stub { position: relative; width: 6.4rem; border-radius: 0 1.2rem 1.2rem 0; display: flex; align-items: center; justify-content: center;
+  /* 절취선 점선을 꼬리표 배경에 직접 그림 (따로 된 요소로 그리면 사파리에서 뒤집혔을 때 뒷면 위로 비침) */
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .85) 0 .3rem, transparent .3rem .5rem) 0 .8rem / .22rem calc(100% - 1.6rem) no-repeat,
+              linear-gradient(160deg, #ff6fae, var(--pink)); }
+/* 뒤집혔을 때 앞면 안쪽 요소가 뒷면 위로 비치지 않게 안쪽에도 뒷면 숨기기를 걸어 둠 */
+.tk-main, .tk-stub, .tk-stub span { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .tk-stub span { writing-mode: vertical-rl; font-family: var(--f-pixel); font-size: .55rem; letter-spacing: .14rem; color: #fff; }
 /* 뒷면 정보 */
 .info { display: flex; flex-wrap: wrap; gap: .55rem; }
