@@ -311,6 +311,10 @@ img { user-select: none; -webkit-user-drag: none; }
               linear-gradient(160deg, #ff6fae, var(--pink)); }
 /* 뒤집혔을 때 앞면 안쪽 요소가 뒷면 위로 비치지 않게 안쪽에도 뒷면 숨기기를 걸어 둠 */
 .tk-main, .tk-stub, .tk-stub span { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* 사파리는 그래도 분홍 꼬리표(HOVER TO FLIP)를 뒷면 위로 비춤 → 티켓이 옆면(90°)을 지나는 순간에 꼬리표를 직접 숨기고 / 다시 보이게
+   뒤집을 때 0.29초, 돌아올 때 0.27초 = 0.75초 회전 곡선에서 90°를 지나는 시점 */
+.tk-stub { transition: visibility 0s linear .27s; }
+.ticket.flip .tk-stub { visibility: hidden; transition: visibility 0s linear .29s; }
 .tk-stub span { writing-mode: vertical-rl; font-family: var(--f-pixel); font-size: .55rem; letter-spacing: .14rem; color: #fff; }
 /* 뒷면 정보 */
 .info { display: flex; flex-wrap: wrap; gap: .55rem; }
