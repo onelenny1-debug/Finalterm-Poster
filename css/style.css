@@ -666,7 +666,11 @@ img { user-select: none; -webkit-user-drag: none; }
 .tk-card::after { content: ''; position: absolute; inset: -.2rem -.2rem -.8rem; }
 .tk-card::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background-image: radial-gradient(circle, rgba(255, 255, 255, .25) 28%, transparent 31%); background-size: .9rem .9rem; }
 .tk-card > * { position: relative; display: block; }
-.tk-card em { font-style: normal; font-family: var(--f-title); font-size: 2.2rem; line-height: 1; color: #fff36b; text-shadow: .12rem .14rem 0 rgba(43, 34, 80, .55); }   /* 등급 글자만 포인트 컬러(룰렛 SSR 과 같은 노랑) */
+.tk-card em { font-style: normal; font-family: var(--f-title); font-size: 2.2rem; line-height: 1; }
+/* 등급 글자만 포인트 컬러 : R 파랑 / SR 보라 / SSR 골드 */
+.tk-card.r em   { color: #1746c7; text-shadow: .1rem .12rem 0 rgba(255, 255, 255, .8); }
+.tk-card.sr em  { color: #5a1fb8; text-shadow: .1rem .12rem 0 rgba(255, 255, 255, .8); }
+.tk-card.ssr em { color: #fff36b; text-shadow: .12rem .14rem 0 rgba(43, 34, 80, .6); }
 .tk-card b { margin-top: .4rem; font-size: 1.15rem; font-weight: 900; text-shadow: .1rem .1rem 0 rgba(43, 34, 80, .35); }
 .tk-card strong { margin: .5rem 0 .4rem; font-size: 1.6rem; font-weight: 900; text-shadow: .12rem .14rem 0 rgba(43, 34, 80, .35); }
 .tk-card span { font-size: .82rem; font-weight: 700; line-height: 1.4; }
