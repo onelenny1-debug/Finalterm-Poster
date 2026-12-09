@@ -666,13 +666,12 @@ img { user-select: none; -webkit-user-drag: none; }
 .tk-card::after { content: ''; position: absolute; inset: -.2rem -.2rem -.8rem; }
 .tk-card::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background-image: radial-gradient(circle, rgba(255, 255, 255, .25) 28%, transparent 31%); background-size: .9rem .9rem; }
 .tk-card > * { position: relative; display: block; }
-.tk-card em { font-style: normal; font-family: var(--f-title); line-height: 1; }
-/* 등급 표시 : 남색 배지 안에 등급마다 다른 그라데이션 글자 (게임 뽑기 등급 느낌) */
-.tk-card > em { display: inline-block; padding: .25rem .9rem .3rem; border-radius: .8rem; background: var(--navy); font-size: 1.9rem; box-shadow: .18rem .22rem 0 rgba(255, 255, 255, .55); }
-.tk-card em i { font-style: normal; display: inline-block; background: var(--gr); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.tk-card.r   { --gr: linear-gradient(90deg, #6fd3ff, #5ff2c8); }                     /* R  : 하늘 → 민트 */
-.tk-card.sr  { --gr: linear-gradient(90deg, #ff8fd0, #c08bff); }                     /* SR : 핑크 → 보라 */
-.tk-card.ssr { --gr: linear-gradient(90deg, #ffe14d, #ff9a5c 50%, #ff7fd0); }        /* SSR: 골드 → 오렌지 → 핑크 */
+.tk-card em { font-style: normal; font-family: var(--f-title); font-size: 2.2rem; line-height: 1; }
+.tk-card em i { font-style: normal; }
+/* 등급 글자 : 등급마다 다른 색 그림자를 두 겹으로 (R 파랑 / SR 자홍 / SSR 노랑 글자 + 핑크) */
+.tk-card.r em   { color: #fff;    text-shadow: .14rem .16rem 0 #1b7fd1, .28rem .32rem 0 var(--navy); }
+.tk-card.sr em  { color: #fff;    text-shadow: .14rem .16rem 0 #b3279a, .28rem .32rem 0 var(--navy); }
+.tk-card.ssr em { color: #ffe14d; text-shadow: .14rem .16rem 0 #e0367f, .28rem .32rem 0 var(--navy); }
 .tk-card b { margin-top: .4rem; font-size: 1.15rem; font-weight: 900; text-shadow: .1rem .1rem 0 rgba(43, 34, 80, .35); }
 .tk-card strong { margin: .5rem 0 .4rem; font-size: 1.6rem; font-weight: 900; text-shadow: .12rem .14rem 0 rgba(43, 34, 80, .35); }
 .tk-card span { font-size: .82rem; font-weight: 700; line-height: 1.4; }
