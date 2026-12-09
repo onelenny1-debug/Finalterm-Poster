@@ -309,12 +309,12 @@ img { user-select: none; -webkit-user-drag: none; }
   /* 절취선 점선을 꼬리표 배경에 직접 그림 (따로 된 요소로 그리면 사파리에서 뒤집혔을 때 뒷면 위로 비침) */
   background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .85) 0 .3rem, transparent .3rem .5rem) 0 .8rem / .22rem calc(100% - 1.6rem) no-repeat,
               linear-gradient(160deg, #ff6fae, var(--pink)); }
-/* 뒤집혔을 때 앞면 안쪽 요소가 뒷면 위로 비치지 않게 안쪽에도 뒷면 숨기기를 걸어 둠 */
-.tk-main, .tk-stub, .tk-stub span { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-/* 사파리는 그래도 분홍 꼬리표(HOVER TO FLIP)를 뒷면 위로 비춤 → 티켓이 옆면(90°)을 지나는 순간에 꼬리표를 직접 숨기고 / 다시 보이게
-   뒤집을 때 0.29초, 돌아올 때 0.27초 = 0.75초 회전 곡선에서 90°를 지나는 시점 */
-.tk-stub { transition: visibility 0s linear .27s; }
-.ticket.flip .tk-stub { visibility: hidden; transition: visibility 0s linear .29s; }
+/* 사파리는 뒷면 숨기기(backface-visibility)가 가끔 안 먹어서 반대쪽 면이 비침
+   → 티켓이 옆면(90°)을 지나는 순간에 앞면·뒷면을 통째로 직접 끄고 켬 (0.75초 회전 중 뒤집을 때 0.29초, 돌아올 때 0.27초 지점) */
+.tk-front { visibility: visible; transition: visibility 0s linear .27s; }
+.tk-back  { visibility: hidden;  transition: visibility 0s linear .27s; }
+.ticket.flip .tk-front { visibility: hidden;  transition: visibility 0s linear .29s; }
+.ticket.flip .tk-back  { visibility: visible; transition: visibility 0s linear .29s; }
 .tk-stub span { writing-mode: vertical-rl; font-family: var(--f-pixel); font-size: .55rem; letter-spacing: .14rem; color: #fff; }
 /* 뒷면 정보 */
 .info { display: flex; flex-wrap: wrap; gap: .55rem; }
