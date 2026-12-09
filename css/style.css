@@ -666,11 +666,12 @@ img { user-select: none; -webkit-user-drag: none; }
 .tk-card::after { content: ''; position: absolute; inset: -.2rem -.2rem -.8rem; }
 .tk-card::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background-image: radial-gradient(circle, rgba(255, 255, 255, .25) 28%, transparent 31%); background-size: .9rem .9rem; }
 .tk-card > * { position: relative; display: block; }
-.tk-card em { font-style: normal; font-family: var(--f-title); font-size: 2.2rem; line-height: 1; }
-/* 등급 글자만 포인트 컬러 : R 파랑 / SR 보라 / SSR 골드 */
-.tk-card.r em   { color: #1746c7; text-shadow: .1rem .12rem 0 rgba(255, 255, 255, .8); }
-.tk-card.sr em  { color: #5a1fb8; text-shadow: .1rem .12rem 0 rgba(255, 255, 255, .8); }
-.tk-card.ssr em { color: #fff36b; text-shadow: .12rem .14rem 0 rgba(43, 34, 80, .6); }
+.tk-card em { font-style: normal; font-family: var(--f-title); line-height: 1; }
+/* 등급 표시 : 남색 배지 안에 등급마다 다른 색으로 빛나는 글자 (게임 뽑기 등급 느낌) R 하늘 / SR 핑크 / SSR 골드 */
+.tk-card > em { display: inline-block; padding: .25rem .9rem .3rem; border-radius: .8rem; background: var(--navy); font-size: 1.9rem; box-shadow: .18rem .22rem 0 rgba(255, 255, 255, .55); }
+.tk-card.r em   { color: #7fe3ff; text-shadow: 0 0 .6rem rgba(127, 227, 255, .8); }
+.tk-card.sr em  { color: #ff9be0; text-shadow: 0 0 .6rem rgba(255, 120, 210, .85); }
+.tk-card.ssr em { color: #ffe14d; text-shadow: 0 0 .7rem rgba(255, 215, 60, .95); }
 .tk-card b { margin-top: .4rem; font-size: 1.15rem; font-weight: 900; text-shadow: .1rem .1rem 0 rgba(43, 34, 80, .35); }
 .tk-card strong { margin: .5rem 0 .4rem; font-size: 1.6rem; font-weight: 900; text-shadow: .12rem .14rem 0 rgba(43, 34, 80, .35); }
 .tk-card span { font-size: .82rem; font-weight: 700; line-height: 1.4; }
