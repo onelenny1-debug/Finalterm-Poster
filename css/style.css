@@ -667,11 +667,12 @@ img { user-select: none; -webkit-user-drag: none; }
 .tk-card::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background-image: radial-gradient(circle, rgba(255, 255, 255, .25) 28%, transparent 31%); background-size: .9rem .9rem; }
 .tk-card > * { position: relative; display: block; }
 .tk-card em { font-style: normal; font-family: var(--f-title); line-height: 1; }
-/* 등급 표시 : 남색 배지 안에 등급마다 다른 색으로 빛나는 글자 (게임 뽑기 등급 느낌) R 하늘 / SR 핑크 / SSR 골드 */
+/* 등급 표시 : 남색 배지 안에 등급마다 다른 그라데이션 글자 (게임 뽑기 등급 느낌) */
 .tk-card > em { display: inline-block; padding: .25rem .9rem .3rem; border-radius: .8rem; background: var(--navy); font-size: 1.9rem; box-shadow: .18rem .22rem 0 rgba(255, 255, 255, .55); }
-.tk-card.r em   { color: #7fe3ff; text-shadow: 0 0 .6rem rgba(127, 227, 255, .8); }
-.tk-card.sr em  { color: #ff9be0; text-shadow: 0 0 .6rem rgba(255, 120, 210, .85); }
-.tk-card.ssr em { color: #ffe14d; text-shadow: 0 0 .7rem rgba(255, 215, 60, .95); }
+.tk-card em i { font-style: normal; display: inline-block; background: var(--gr); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tk-card.r   { --gr: linear-gradient(90deg, #6fd3ff, #5ff2c8); }                     /* R  : 하늘 → 민트 */
+.tk-card.sr  { --gr: linear-gradient(90deg, #ff8fd0, #c08bff); }                     /* SR : 핑크 → 보라 */
+.tk-card.ssr { --gr: linear-gradient(90deg, #ffe14d, #ff9a5c 50%, #ff7fd0); }        /* SSR: 골드 → 오렌지 → 핑크 */
 .tk-card b { margin-top: .4rem; font-size: 1.15rem; font-weight: 900; text-shadow: .1rem .1rem 0 rgba(43, 34, 80, .35); }
 .tk-card strong { margin: .5rem 0 .4rem; font-size: 1.6rem; font-weight: 900; text-shadow: .12rem .14rem 0 rgba(43, 34, 80, .35); }
 .tk-card span { font-size: .82rem; font-weight: 700; line-height: 1.4; }
