@@ -440,7 +440,7 @@ img { user-select: none; -webkit-user-drag: none; }
   opacity: 0; transform: translateY(2rem) scale(.7); transform-origin: 50% 115%; pointer-events: none;
   transition: opacity .25s, transform .45s cubic-bezier(.2, 1.5, .4, 1);
 }
-.np.show { opacity: 1; transform: none; }
+.np.show { opacity: 1; transform: none; pointer-events: auto; }   /* 유튜브 광고가 나오면 카드 안의 '건너뛰기'를 누를 수 있게 */
 .np::after { content: ''; position: absolute; left: 22%; bottom: -1rem; margin-left: -1rem; border: 1rem solid transparent; border-bottom: 0; border-top-color: var(--navy); }
 .np-head { display: flex; align-items: center; gap: .5rem; margin: .1rem .2rem .5rem; font-family: var(--f-pixel); font-size: .62rem; line-height: 1.2; color: #ffe45e; }
 .np-dot { flex: none; width: .65rem; height: .65rem; border-radius: 50%; background: var(--pink); animation: blink 1s steps(2, jump-none) infinite; }

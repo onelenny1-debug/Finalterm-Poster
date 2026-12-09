@@ -693,6 +693,8 @@ $(function () {
   }
   $('#chars').on('mouseenter', danceOn).on('mouseleave', danceOff)
              .on('touchstart', function () { $(this).hasClass('dance') ? danceOff() : danceOn(); });
+  /* 음악 카드(NOW PLAYING)로 마우스를 옮겨도 음악이 계속 나오게 → 광고가 나오면 카드 안에서 '광고 건너뛰기'를 누를 수 있음 */
+  $('#np').on('mouseenter', function () { if ($(this).hasClass('show')) danceOn(); }).on('mouseleave', danceOff);
 
   /* =====================================================
      로고 클릭 → 글자가 차례로 통통 + 픽셀 조각 + 8비트 효과음
